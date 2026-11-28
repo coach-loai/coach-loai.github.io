@@ -1,0 +1,1928 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1">
+<meta name="theme-color" content="#4f46e5">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="كوتش برو">
+<title>كوتش برو — متابعة العملاء</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%234f46e5'/%3E%3Cpath d='M14 40h8l4-12 6 20 5-14 3 6h10' stroke='white' stroke-width='4.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<style>
+*,*::before,*::after{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{
+  --bg:#080808; --bg2:#0d0d0d; --card:#111111; --card2:#1a1a1a;
+  --ink:#f2f2f2; --ink2:#d4d4d4; --muted:#8d8d8d; --line:#2a2a2a;
+  --brand:#4ade80; --brand2:#00CFFF; --brand-soft:#10261a;
+  --ok:#4ade80; --ok-soft:#0f2418; --warn:#FFB800; --warn-soft:#2a2210; --bad:#ff5555; --bad-soft:#2a1212;
+  --shadow:0 10px 30px rgba(0,0,0,.55); --shadow-sm:0 2px 10px rgba(0,0,0,.45);
+  --r:20px; --r-sm:14px;
+  --display:"Barlow Condensed","Bebas Neue","Arial Narrow",system-ui,sans-serif;
+  --safe-b:env(safe-area-inset-bottom,0px);
+}
+html[data-theme="light"]{
+  --bg:#f4f5f9; --bg2:#eceef5; --card:#ffffff; --card2:#f8f9fc;
+  --ink:#0d1326; --ink2:#3b4560; --muted:#77809a; --line:#e5e8f0;
+  --brand:#0f9d58; --brand2:#0891b2; --brand-soft:#e8f7ee;
+  --ok:#0f9d58; --ok-soft:#e6f7ee; --warn:#b7791f; --warn-soft:#fff5e0; --bad:#e0245e; --bad-soft:#ffe9f0;
+  --shadow:0 10px 30px rgba(17,24,50,.08); --shadow-sm:0 2px 8px rgba(17,24,50,.06);
+}
+html,body{margin:0;padding:0;height:100%}
+body{
+  background:var(--bg); color:var(--ink);
+  font-family:"SF Arabic","Segoe UI",system-ui,-apple-system,"Noto Kufi Arabic","Noto Naskh Arabic",Tahoma,Arial,sans-serif;
+  font-size:15px; line-height:1.55; -webkit-font-smoothing:antialiased;
+  overscroll-behavior-y:none;
+}
+button,input,select,textarea{font:inherit;color:inherit}
+button{border:0;background:none;cursor:pointer}
+svg{width:18px;height:18px;flex:0 0 auto}
+.icon-btn svg{width:20px;height:20px}
+.tab svg{width:23px;height:23px}
+.hero .pill svg{width:16px;height:16px}
+.chk svg{width:15px;height:15px}
+.badge svg{width:14px;height:14px}
+a{color:inherit;text-decoration:none}
+.app.cmode{padding-bottom:24px}
+.app.cmode .hero{margin-top:calc(12px + env(safe-area-inset-top,0px))}
+.app{max-width:560px;margin:0 auto;min-height:100dvh;padding-bottom:calc(96px + var(--safe-b));position:relative}
+.wrap{padding:0 16px}
+
+/* ---------- top ---------- */
+.top{padding:calc(14px + env(safe-area-inset-top,0px)) 16px 10px;display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:30;background:linear-gradient(var(--bg) 70%,transparent);backdrop-filter:blur(12px)}
+.top h1{font-size:17px;margin:0;font-weight:800;letter-spacing:-.2px}
+.top .sp{flex:1}
+.icon-btn{width:40px;height:40px;border-radius:14px;display:grid;place-items:center;background:var(--card);box-shadow:var(--shadow-sm);border:1px solid var(--line);color:var(--ink2)}
+.icon-btn:active{transform:scale(.95)}
+.hero{margin:0 16px 14px;border-radius:26px;padding:20px;color:#fff;position:relative;overflow:hidden;
+  background:linear-gradient(135deg,#0e0e0e 0%,#141414 55%,#0f1a16 100%);
+  border:1px solid #2c4a37;box-shadow:0 18px 40px rgba(0,0,0,.6), inset 0 1px 0 rgba(74,222,128,.14)}
+.hero .brand{font-family:var(--display);font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:#4ade80;font-weight:700;margin-bottom:6px}
+.hero::after{content:"";position:absolute;inset:auto -40px -70px auto;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle,rgba(74,222,128,.20),transparent 70%)}
+.hero::before{content:"";position:absolute;top:-60px;left:-30px;width:170px;height:170px;border-radius:50%;background:radial-gradient(circle,rgba(0,207,255,.18),transparent 70%)}
+.hero .hi{font-size:13px;opacity:.86;font-weight:600}
+.hero .nm{font-family:var(--display);font-size:26px;font-weight:800;margin:2px 0 2px;letter-spacing:.01em;text-transform:none}
+.hero .dt{font-size:12.5px;opacity:.82}
+.hero .row{display:flex;gap:8px;margin-top:16px;position:relative;z-index:2;flex-wrap:wrap}
+.hero .pill{background:rgba(74,222,128,.10);border:1px solid rgba(74,222,128,.28);color:#d9ffe8;border-radius:999px;padding:7px 12px;font-size:12.5px;font-weight:700;display:flex;gap:6px;align-items:center;backdrop-filter:blur(4px)}
+.hero .pill b{font-size:15px}
+
+/* ---------- cards ---------- */
+.card{background:var(--card);border-radius:var(--r);padding:16px;box-shadow:var(--shadow-sm);border:1px solid var(--line)}
+.sec{margin:18px 0 8px;display:flex;align-items:center;gap:8px}
+.sec h2{font-size:14.5px;margin:0;font-weight:800;letter-spacing:-.1px}
+.sec .sp{flex:1}
+.sec .link{font-size:12.5px;font-weight:700;color:var(--brand)}
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:var(--r-sm);padding:13px 14px;box-shadow:var(--shadow-sm);position:relative;overflow:hidden}
+.kpi .lbl{font-size:11.5px;color:var(--muted);font-weight:700}
+.kpi .val{font-family:var(--display);font-size:28px;font-weight:800;letter-spacing:.01em;line-height:1.15;margin-top:2px}
+.kpi .sub{font-size:11px;color:var(--muted);margin-top:2px}
+.kpi .ic{position:absolute;top:11px;left:11px;width:30px;height:30px;border-radius:10px;display:grid;place-items:center}
+.ic.i1{background:rgba(74,222,128,.12);color:#4ade80}
+.ic.i2{background:rgba(0,207,255,.12);color:#00CFFF}
+.ic.i3{background:rgba(245,255,0,.12);color:#F5FF00}
+.ic.i4{background:rgba(255,140,66,.12);color:#FF8C42}
+
+/* ---------- client rows ---------- */
+.list{display:flex;flex-direction:column;gap:10px}
+.crow{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:var(--r-sm);padding:12px;box-shadow:var(--shadow-sm);width:100%;text-align:right}
+.crow:active{transform:scale(.99)}
+.av{width:46px;height:46px;border-radius:15px;display:grid;place-items:center;font-weight:800;font-size:16px;color:#fff;flex:0 0 auto;letter-spacing:-.5px}
+.crow .mid{flex:1;min-width:0}
+.crow .nm{font-weight:800;font-size:14.5px;display:flex;align-items:center;gap:6px}
+.crow .mt{font-size:11.5px;color:var(--muted);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chip{font-size:10.5px;font-weight:800;padding:2px 8px;border-radius:999px;background:var(--brand-soft);color:var(--brand);white-space:nowrap}
+.chip.g{background:var(--ok-soft);color:var(--ok)}
+.chip.w{background:var(--warn-soft);color:var(--warn)}
+.chip.b{background:var(--bad-soft);color:var(--bad)}
+.chip.n{background:var(--card2);color:var(--muted);border:1px solid var(--line)}
+.delta{font-size:12px;font-weight:800;padding:3px 8px;border-radius:9px;background:var(--ok-soft);color:var(--ok);white-space:nowrap}
+.delta.up{background:var(--warn-soft);color:var(--warn)}
+.delta.flat{background:var(--card2);color:var(--muted)}
+
+/* ---------- buttons ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:14px;padding:13px 18px;font-weight:800;font-size:14px;background:linear-gradient(135deg,#4ade80,#22c55e);color:#05130b;box-shadow:0 8px 22px rgba(74,222,128,.22)}
+.btn:active{transform:scale(.98)}
+.btn.full{width:100%}
+.btn.ghost{background:var(--card2);color:var(--ink);box-shadow:none;border:1px solid var(--line)}
+.btn.soft{background:rgba(74,222,128,.10);color:var(--brand);box-shadow:none;border:1px solid rgba(74,222,128,.22)}
+.btn.ok{background:linear-gradient(135deg,#4ade80,#16a34a);color:#05130b;box-shadow:0 8px 20px rgba(74,222,128,.25)}
+.btn.sm{padding:9px 13px;font-size:12.5px;border-radius:11px}
+.btn.danger{background:var(--bad-soft);color:var(--bad);box-shadow:none}
+.rowbtns{display:flex;gap:8px}
+.rowbtns>*{flex:1}
+
+/* ---------- tabbar ---------- */
+.tabbar{position:fixed;bottom:0;left:0;right:0;z-index:40;padding:8px 10px calc(8px + var(--safe-b));background:color-mix(in srgb,var(--card) 88%,transparent);backdrop-filter:blur(18px);border-top:1px solid var(--line)}
+.tabbar .in{max-width:560px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
+.tab{display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 0;border-radius:14px;color:var(--muted);font-size:10.5px;font-weight:700}
+.tab svg{width:23px;height:23px}
+.tab.on{color:var(--brand)}
+.tab.on .bg{background:var(--brand-soft)}
+.tab .bg{padding:3px 14px;border-radius:11px;display:grid;place-items:center}
+.fab{position:fixed;bottom:calc(88px + var(--safe-b));left:50%;transform:translateX(-50%);z-index:41;width:56px;height:56px;border-radius:20px;background:linear-gradient(135deg,#4ade80,#00CFFF);color:#04120a;display:grid;place-items:center;box-shadow:0 12px 26px rgba(0,207,255,.28)}
+
+/* ---------- forms ---------- */
+.field{margin-bottom:12px}
+.field label{display:block;font-size:12px;font-weight:800;color:var(--ink2);margin-bottom:6px}
+.field input,.field select,.field textarea{width:100%;background:var(--card2);border:1.5px solid var(--line);border-radius:13px;padding:12px 13px;font-size:14.5px;outline:none;transition:border-color .15s}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--brand);background:var(--card)}
+.field textarea{min-height:84px;resize:vertical}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.three{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.seg{display:flex;gap:6px;background:var(--card2);border:1px solid var(--line);padding:4px;border-radius:13px}
+.seg button{flex:1;padding:9px 4px;border-radius:10px;font-size:12.5px;font-weight:800;color:var(--muted)}
+.seg button.on{background:var(--card);color:var(--brand);box-shadow:var(--shadow-sm)}
+
+/* ---------- sheet ---------- */
+.sheet-bg{position:fixed;inset:0;background:rgba(8,12,24,.5);backdrop-filter:blur(3px);z-index:60;opacity:0;transition:opacity .18s}
+.sheet-bg.on{opacity:1}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:61;background:var(--card);border-radius:26px 26px 0 0;max-width:560px;margin:0 auto;padding:8px 16px calc(20px + var(--safe-b));transform:translateY(100%);transition:transform .24s cubic-bezier(.2,.8,.25,1);max-height:92dvh;overflow-y:auto;box-shadow:0 -10px 40px rgba(0,0,0,.2)}
+.sheet.on{transform:translateY(0)}
+.sheet .grab{width:42px;height:5px;border-radius:99px;background:var(--line);margin:6px auto 12px}
+.sheet h3{margin:0 0 14px;font-size:17px;font-weight:800}
+
+/* ---------- misc ---------- */
+.empty{text-align:center;padding:34px 18px;color:var(--muted)}
+.empty .big{font-size:38px;margin-bottom:8px}
+.empty h3{color:var(--ink);margin:0 0 6px;font-size:16px}
+.empty p{margin:0 0 16px;font-size:13px}
+.toast{position:fixed;bottom:calc(100px + var(--safe-b));left:50%;transform:translate(-50%,20px);background:#0d1326;color:#fff;padding:11px 18px;border-radius:14px;font-size:13px;font-weight:700;z-index:90;opacity:0;transition:.25s;pointer-events:none;box-shadow:0 10px 26px rgba(0,0,0,.3);max-width:88vw;text-align:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.hr{height:1px;background:var(--line);margin:14px 0}
+.muted{color:var(--muted)}
+.small{font-size:12px}
+.b{font-weight:800}
+.stat3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}
+.stat3 .s{background:var(--card2);border-radius:14px;padding:10px 6px;border:1px solid var(--line)}
+.stat3 .s .v{font-family:var(--display);font-size:19px;font-weight:800}
+.stat3 .s .l{font-size:10.5px;color:var(--muted);font-weight:700}
+.bar{height:8px;border-radius:99px;background:var(--card2);overflow:hidden;border:1px solid var(--line)}
+.bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#4ade80,#00CFFF)}
+.bar.ok i{background:linear-gradient(90deg,#12b76a,#0f9d58)}
+.bar.warn i{background:linear-gradient(90deg,#f59e0b,#e08a00)}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:4px;background:var(--card2);border:1px solid var(--line);border-radius:15px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:1 1 auto;padding:8px 6px;border-radius:11px;font-size:11.5px;font-weight:800;color:var(--muted);white-space:nowrap;text-align:center}
+.tabs button.on{background:var(--card);color:var(--brand);box-shadow:var(--shadow-sm)}
+.search{display:flex;align-items:center;gap:8px;background:var(--card);border:1.5px solid var(--line);border-radius:15px;padding:10px 13px;box-shadow:var(--shadow-sm)}
+.search input{border:0;background:none;outline:none;flex:1;font-size:14px}
+.bubble{max-width:82%;padding:10px 13px;border-radius:16px;font-size:13.5px;line-height:1.5;margin-bottom:8px;position:relative;word-wrap:break-word}
+.bubble.coach{align-self:flex-start;background:linear-gradient(135deg,#4ade80,#22c55e);color:#05130b;border-bottom-right-radius:5px}
+.bubble.client{align-self:flex-end;background:var(--card2);border:1px solid var(--line);border-bottom-left-radius:5px}
+.bubble .t{font-size:9.5px;opacity:.7;margin-top:3px;display:block}
+.thread{display:flex;flex-direction:column;padding:4px 0}
+.ex{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px dashed var(--line)}
+.ex:last-child{border-bottom:0}
+.ex .nm{flex:1;font-size:13.5px;font-weight:700}
+.ex .st{font-size:11.5px;color:var(--muted);white-space:nowrap}
+.chk{width:26px;height:26px;border-radius:9px;border:2px solid var(--line);display:grid;place-items:center;flex:0 0 auto;color:transparent}
+.chk.on{background:var(--ok);border-color:var(--ok);color:#fff}
+.badge{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:800;padding:4px 9px;border-radius:9px;background:var(--brand-soft);color:var(--brand)}
+.note{background:var(--card2);border:1px solid var(--line);border-radius:13px;padding:11px 13px;font-size:13px;color:var(--ink2)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ring{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;font-size:14px;font-weight:800;position:relative;flex:0 0 auto}
+.ring::before{content:"";position:absolute;inset:6px;border-radius:50%;background:var(--card)}
+.ring span{position:relative;z-index:2}
+@media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}
+:focus-visible{outline:2px solid var(--brand2);outline-offset:2px;border-radius:8px}
+</style>
+</head>
+<body>
+<div class="app" id="app">
+  <div id="view"></div>
+  <nav class="tabbar" id="tabbar"></nav>
+</div>
+<div id="sheet-root"></div>
+<div class="toast" id="toast"></div>
+<script>
+window.__bootOK = false;
+function showBootErr(msg) {
+  if (!document.body) { document.addEventListener('DOMContentLoaded', function(){ showBootErr(msg); }); return; }
+  var d = document.getElementById('boot-err');
+  if (!d) {
+    d = document.createElement('div'); d.id = 'boot-err';
+    d.style.cssText = 'position:fixed;left:12px;right:12px;bottom:12px;background:#2a1212;color:#ffb3b3;padding:12px 14px;border-radius:12px;font:600 13px/1.8 system-ui;z-index:99999;direction:rtl;text-align:right';
+    document.body.appendChild(d);
+  }
+  d.textContent = msg;
+}
+window.addEventListener('error', function (e) { showBootErr('حصل خطأ في التشغيل: ' + (e.message || e.type) + '. جرّب تفتح اللينك في متصفح كروم مباشرة.'); });
+setTimeout(function () {
+  var v = document.getElementById('view');
+  if (!window.__bootOK && (!v || !v.children.length)) showBootErr('الصفحة واقفة في التحميل. جرّب تفتح اللينك في متصفح كروم مباشرة، مش من داخل تطبيق تاني.');
+}, 5000);
+</script>
+<script>
+/* ============ 1. DATA ============ */
+/* FOODS: [name, cat, kcal, protein, carbs, fat per 100g, portionLabel, portionGrams, aliases] */
+const FOODS = [
+/* --- بروتين حيواني --- */
+["صدور فراخ مشوية","بروتين",165,31,0,3.6,"صدر متوسط",150,"فراخ صدر دجاج شيش"],
+["وراك فراخ","بروتين",209,26,0,11,"وراكة",120,"فخدة دجاج وراك"],
+["فراخ بالجلد مشوية","بروتين",230,25,0,14,"قطعة",140,"دجاج مشوي"],
+["لحم بقري مفروم (قليل الدهن)","بروتين",217,26,0,12,"حصة",120,"مفروم لحمة"],
+["ستيك بقري","بروتين",250,26,0,16,"قطعة",180,"ستيك لحم"],
+["كبدة إسكندراني","بروتين",190,26,6,7,"طبق صغير",150,"كبدة"],
+["كبدة فراخ","بروتين",167,25,1,6,"حصة",120,"كبدة دجاج"],
+["بيض كامل","بروتين",143,13,1,10,"بيضة",50,"بيض"],
+["بياض بيض","بروتين",52,11,0.7,0.2,"بياضة",33,"بياض"],
+["تونة في الماء","بروتين",116,26,0,1,"علبة",140,"تونة"],
+["تونة بالزيت","بروتين",198,25,0,10,"علبة",140,"تونة"],
+["سلمون","بروتين",208,20,0,13,"فيليه",150,"سالمون"],
+["ماكريل","بروتين",205,19,0,14,"قطعة",120,"سمك ماكريل"],
+["سردين","بروتين",208,25,0,11,"علبة",100,"سمك سردين"],
+["بلطي مشوي","بروتين",128,26,0,2.7,"سمكة",200,"سمك بلطي"],
+["بوري مشوي","بروتين",160,22,0,8,"قطعة",180,"سمك بوري"],
+["جمبري","بروتين",99,24,0.2,0.3,"حصة",120,"روبيان شrimp"],
+["كاليماري","بروتين",92,15,3,1.4,"حصة",120,"سبيط"],
+["بروتين واي","بروتين",380,78,6,4,"سكوب",30,"واي بروتين whey"],
+["جبنة قريش","بروتين",98,11,3.4,4.3,"علبة",200,"قريش"],
+["جبنة بيضاء","بروتين",264,14,4,21,"قطعة",30,"جبنة بيضا"],
+["جبنة رومي","بروتين",390,26,1,31,"شريحة",25,"رومي"],
+["جبنة شيدر","بروتين",403,25,1.3,33,"شريحة",25,"شيدر"],
+["لبنة","بروتين",150,10,4,10,"ملعقة كبيرة",30,"لابن"],
+/* --- أطباق مصرية --- */
+["كشري","أطباق مصرية",180,6,32,3.5,"طبق",350,"koshary"],
+["ملوخية","أطباق مصرية",85,3,6,6,"طبق",250,"ملوخية بالفراخ"],
+["فول مدمس","أطباق مصرية",110,8,15,2.5,"طبق",200,"فول medames"],
+["طعمية","أطباق مصرية",280,9,22,18,"قرص",35,"فلافل falafel"],
+["بامية بالصلصة","أطباق مصرية",78,2,9,4,"طبق",250,"بامية"],
+["مسقعة","أطباق مصرية",135,4,10,9,"طبق",250,"مسقعة باذنجان"],
+["محشي كرنب","أطباق مصرية",120,3,18,4,"حبة",50,"كرنب محشي"],
+["محشي ورق عنب","أطباق مصرية",150,3,20,6,"حبة",40,"ورق عنب"],
+["فتة","أطباق مصرية",190,7,25,7,"طبق",300,"فتة لحمة"],
+["رقاق باللحمة","أطباق مصرية",240,9,24,12,"قطعة",120,"رقاق"],
+["ممبار","أطباق مصرية",260,14,20,14,"قطعة",80,"ممبار محشي"],
+["كفتة مشوية","أطباق مصرية",230,22,3,15,"سيخ",90,"كفتة"],
+["حواوشي","أطباق مصرية",270,18,22,12,"رغيف",150,"حواوشي لحمة"],
+["شاورما لحم","أطباق مصرية",250,22,12,13,"ساندوتش",200,"شاورما"],
+["شاورما فراخ","أطباق مصرية",220,20,14,9,"ساندوتش",200,"شاورما دجاج"],
+["فطير مشلتت","أطباق مصرية",420,8,50,21,"قطعة",100,"فطير"],
+["بيصارة","أطباق مصرية",130,7,16,4,"طبق",250,"بيصارة فول"],
+["شوربة عدس","أطباق مصرية",90,5,14,2,"طبق",250,"شوربة"],
+["حمام محشي","أطباق مصرية",215,20,5,13,"حمامة",180,"حمام"],
+["بط محمر","أطباق مصرية",337,19,0,28,"ربع",200,"بط"],
+["مكرونة بشاميل","أطباق مصرية",210,8,20,11,"طبق",300,"بشاميل"],
+["مكرونة بالصلصة","أطباق مصرية",140,4.5,26,2.5,"طبق",300,"مكرونة"],
+["سلطة بلدي","أطباق مصرية",45,1.2,6,1.8,"طبق",200,"سلطة خضراء"],
+["طحينة","أطباق مصرية",595,17,21,53,"ملعقة كبيرة",15,"طحينة سائلة"],
+["بابا غنوج","أطباق مصرية",130,3,9,9,"طبق صغير",100,"بابا غنوج"],
+["حمص بالطحينة","أطباق مصرية",210,7,18,12,"طبق صغير",120,"حمص"],
+["مخلل","أطباق مصرية",20,0.5,3,0.3,"حبة",20,"مخللات"],
+["عيش بلدي","أطباق مصرية",270,9,55,1.5,"رغيف",90,"عيش country"],
+["عيش فينو","أطباق مصرية",275,8.5,52,3,"رغيف",70,"فينو"],
+["عيش سن","أطباق مصرية",300,10,60,2,"رغيف",60,"سن"],
+["أرز أبيض","أطباق مصرية",130,2.7,28,0.3,"طبق",200,"رز"],
+["أرز بالشعرية","أطباق مصرية",145,3,29,2.5,"طبق",200,"رز بشعرية"],
+["بطاطس محمرة","أطباق مصرية",312,3.4,41,15,"حصة",150,"شيبسي بطاطس مقلية"],
+["بطاطس مسلوقة","أطباق مصرية",87,2,20,0.1,"حبة",150,"بطاطس"],
+["بطاطا مشوية","أطباق مصرية",90,2,21,0.2,"حبة",150,"بطاطا"],
+/* --- كارب --- */
+["شوفان","كارب",389,17,66,7,"كوب",80,"oats شوفان"],
+["برغل","كارب",342,12,76,1.3,"كوب مطبوخ",180,"برغل"],
+["كينوا","كارب",368,14,64,6,"كوب مطبوخ",180,"كينوا"],
+["عدس","كارب",116,9,20,0.4,"كوب",200,"عدس"],
+["فاصوليا بيضاء","كارب",127,9,23,0.5,"كوب",180,"فاصوليا"],
+["لوبيا","كارب",130,8,23,0.5,"طبق",200,"لوبيا"],
+["بسلة","كارب",81,5,14,0.4,"طبق",150,"بسلة بازلاء"],
+["حمص حب","كارب",164,9,27,2.6,"كوب",180,"حمص حب"],
+["فول صويا","كارب",173,17,10,9,"كوب",180,"صويا"],
+["ترمس","كارب",119,16,10,2,"حصة",100,"ترمس"],
+["كورن فليكس","كارب",357,7,84,0.4,"كوب",40,"كورنفليكس"],
+["مكرونة مسلوقة","كارب",158,5.8,31,0.9,"طبق",200,"باستا pasta"],
+["عيش توست","كارب",265,9,49,3.2,"شريحة",30,"توست"],
+["توست أسمر","كارب",247,13,41,3.4,"شريحة",30,"توست بني"],
+/* --- خضار --- */
+["خيار","خضار",16,0.7,3.6,0.1,"حبة",100,"خيار"],
+["طماطم","خضار",18,0.9,3.9,0.2,"حبة",120,"طماطم"],
+["خس","خضار",15,1.4,2.9,0.2,"حصة",80,"خس"],
+["جرجير","خضار",25,2.6,3.7,0.7,"حصة",80,"جرجير"],
+["فلفل ألوان","خضار",31,1,6,0.3,"حبة",100,"فلفل"],
+["بصل","خضار",40,1.1,9,0.1,"حبة",100,"بصل"],
+["باذنجان","خضار",25,1,6,0.2,"حبة",150,"باذنجان"],
+["كوسة","خضار",17,1.2,3.1,0.3,"حبة",150,"كوسة"],
+["فاصوليا خضراء","خضار",31,1.8,7,0.2,"طبق",150,"فاصوليا خضرا"],
+["جزر","خضار",41,0.9,10,0.2,"حبة",100,"جزر"],
+["شمندر","خضار",43,1.6,10,0.2,"حبة",100,"بنجر"],
+["بروكلي","خضار",34,2.8,7,0.4,"كوب",120,"بروكلي"],
+["سبانخ","خضار",23,2.9,3.6,0.4,"كوب",100,"سبانخ"],
+["قرنبيط","خضار",25,1.9,5,0.3,"كوب",120,"قرنبيط"],
+["بامية خضراء","خضار",33,1.9,7,0.2,"كوب",120,"بامية"],
+["ملوخية خضراء","خضار",45,5,4,1,"حصة",100,"ملوخية ورق"],
+/* --- فاكهة --- */
+["برتقال","فاكهة",47,0.9,12,0.1,"حبة",150,"برتقال"],
+["تفاح","فاكهة",52,0.3,14,0.2,"حبة",180,"تفاح"],
+["موز","فاكهة",89,1.1,23,0.3,"حبة",120,"موز"],
+["مانجا","فاكهة",60,0.8,15,0.4,"حبة",200,"مانجو"],
+["بطيخ","فاكهة",30,0.6,8,0.2,"شريحة",300,"بطيخ"],
+["عنب","فاكهة",69,0.7,18,0.2,"كوب",150,"عنب"],
+["فراولة","فاكهة",32,0.7,7.7,0.3,"كوب",150,"فراولة"],
+["جوافة","فاكهة",68,2.6,14,1,"حبة",150,"جوافة"],
+["تمر","فاكهة",277,1.8,75,0.2,"حبة",8,"تمر بلح"],
+["تين","فاكهة",74,0.8,19,0.3,"حبة",50,"تين"],
+["ليمون","فاكهة",29,1.1,9,0.3,"حبة",60,"ليمون"],
+["أناناس","فاكهة",50,0.5,13,0.1,"كوب",150,"اناناس"],
+["كيوي","فاكهة",61,1.1,15,0.5,"حبة",80,"كيوي"],
+["رمان","فاكهة",83,1.7,19,1.2,"حبة",150,"رمان"],
+/* --- ألبان --- */
+["حليب كامل","ألبان",61,3.2,4.8,3.3,"كوب",240,"لبن حليب"],
+["حليب خالي الدسم","ألبان",34,3.4,5,0.1,"كوب",240,"لبن خالي"],
+["زبادي","ألبان",61,3.5,4.7,3.3,"علبة",170,"يوغرت"],
+["زبادي يوناني","ألبان",97,9,4,5,"علبة",170,"جريك"],
+["لبن رايب","ألبان",56,3.3,4.5,2.8,"كوب",240,"رايب"],
+["قشطة","ألبان",340,2.5,3,35,"ملعقة",20,"كريمة"],
+["جبنة كريمي","ألبان",342,6,4,34,"ملعقة",20,"كريم تشيز"],
+/* --- مكسرات وزيوت --- */
+["لوز","مكسرات",579,21,22,50,"حصة",30,"almond"],
+["كاجو","مكسرات",553,18,30,44,"حصة",30,"كاجو"],
+["بندق","مكسرات",628,15,17,61,"حصة",30,"بندق"],
+["عين جمل","مكسرات",654,15,14,65,"حصة",30,"جوز"],
+["فول سوداني","مكسرات",567,26,16,49,"حصة",30,"سوداني"],
+["زبدة فول سوداني","مكسرات",588,25,20,50,"ملعقة كبيرة",16,"peanut butter"],
+["زيت زيتون","مكسرات",884,0,0,100,"ملعقة كبيرة",14,"زيت"],
+["زيت ذرة","مكسرات",884,0,0,100,"ملعقة كبيرة",14,"زيت"],
+["سمن","مكسرات",717,0,0,81,"ملعقة كبيرة",14,"سمنة"],
+["زبدة","مكسرات",717,0.9,0.1,81,"ملعقة كبيرة",14,"butter"],
+["بذور شيا","مكسرات",486,17,42,31,"ملعقة كبيرة",12,"شيا"],
+["بذور كتان","مكسرات",534,18,29,42,"ملعقة كبيرة",10,"كتان"],
+/* --- حلويات وسناكس --- */
+["عسل","حلويات",304,0.3,82,0,"ملعقة كبيرة",21,"عسل أبيض"],
+["مربى","حلويات",250,0.4,65,0.1,"ملعقة كبيرة",20,"جام"],
+["سكر","حلويات",387,0,100,0,"ملعقة صغيرة",5,"سكر"],
+["شوكولاتة بالحليب","حلويات",535,7.6,59,30,"قطعة",25,"chocolate"],
+["شوكولاتة داكنة","حلويات",546,4.9,61,31,"قطعة",25,"دارك"],
+["بسكويت","حلويات",450,7,70,16,"قطعة",12,"biscuit"],
+["كرواسون","حلويات",406,8,46,21,"حبة",60,"كرواسون"],
+["كنافة","حلويات",380,6,50,17,"قطعة",100,"كنافة"],
+["بسبوسة","حلويات",400,5,55,18,"قطعة",80,"بسبوسة"],
+["أم علي","حلويات",280,5,32,14,"طبق",200,"ام علي"],
+["رز بلبن","حلويات",150,3.5,24,4.5,"طبق",200,"رز بلبن"],
+["مهلبية","حلويات",130,3,20,4,"طبق",200,"مهلبية"],
+["بقلاوة","حلويات",430,6,48,24,"قطعة",40,"بقلاوة"],
+["شيبسي","حلويات",536,7,53,34,"كيس",60,"chips"],
+["آيس كريم","حلويات",207,3.5,24,11,"سكوب",60,"ايس كريم"],
+/* --- مشروبات --- */
+["قهوة سادة","مشروبات",2,0.1,0,0,"فنجان",60,"قهوة"],
+["شاي بدون سكر","مشروبات",1,0,0.2,0,"كوب",200,"شاي"],
+["شاي بلبن","مشروبات",55,2,6,2.5,"كوب",200,"شاي حليب"],
+["نسكافيه بلبن","مشروبات",70,3,9,2.5,"كوب",200,"نسكافيه"],
+["مياه غازية","مشروبات",41,0,10.6,0,"علبة",330,"بيبسي كولا"],
+["عصير مانجا","مشروبات",54,0.4,13,0.2,"كوب",250,"عصير"],
+["عصير برتقال","مشروبات",45,0.7,10,0.2,"كوب",250,"برتقال عصير"],
+["مياه","مشروبات",0,0,0,0,"كوب",250,"مية ماء"]
+];
+const FOOD_CATS = ["الكل","بروتين","أطباق مصرية","كارب","خضار","فاكهة","ألبان","مكسرات","حلويات","مشروبات"];
+const CAT_FIX = {"أطباق مصرية":"أطباق مصرية","مكسرات":"مكسرات","حلويات":"حلويات"};
+
+/* EXERCISES: [name, muscle, equipment, level, aliases] */
+const EXERCISES = [
+["بنش برس بار","صدر","بار","متوسط","bench press بنش"],
+["بنش برس دامبل","صدر","دامبل","متوسط","dumbbell press"],
+["بنش مايل بار","صدر","بار","متوسط","incline bench"],
+["بنش مايل دامبل","صدر","دامبل","متوسط","incline dumbbell"],
+["بنش نازل","صدر","بار","متقدم","decline bench"],
+["تفتيح دامبل","صدر","دامبل","مبتدئ","fly تفتيح"],
+["تفتيح كابل","صدر","كابل","مبتدئ","cable fly كروس اوفر"],
+["ضغط صدر أرضي","صدر","وزن الجسم","مبتدئ","push up ضغط"],
+["ديبس صدر","صدر","وزن الجسم","متقدم","dips"],
+["بيك ديك","صدر","جهاز","مبتدئ","pec deck"],
+["سحب أمامي واسع","ظهر","كابل","مبتدئ","lat pulldown سحب"],
+["سحب خلفي","ظهر","كابل","متوسط","behind neck pulldown"],
+["سحب أرضي","ظهر","كابل","مبتدئ","seated row سحب ارضي"],
+["بارفكس","ظهر","وزن الجسم","متقدم","pull up عقلة"],
+["سحب مساعد","ظهر","جهاز","مبتدئ","assisted pull up"],
+["تي بار","ظهر","بار","متوسط","t bar row"],
+["تجديف دامبل","ظهر","دامبل","متوسط","dumbbell row"],
+["ديدليفت","ظهر","بار","متقدم","deadlift رفعة ميتة"],
+["رفعة رومانية","ظهر","بار","متوسط","romanian deadlift"],
+["هيبر إكستنشن","ظهر","جهاز","مبتدئ","hyperextension ظهر سفلي"],
+["سكوات بار","أرجل","بار","متوسط","squat سكوات"],
+["سكوات أمامي","أرجل","بار","متقدم","front squat"],
+["ليج برس","أرجل","جهاز","مبتدئ","leg press"],
+["هاك سكوات","أرجل","جهاز","متوسط","hack squat"],
+["لانجز","أرجل","دامبل","متوسط","lunges"],
+["ليج إكستنشن","أرجل","جهاز","مبتدئ","leg extension"],
+["ليج كيرل","أرجل","جهاز","مبتدئ","leg curl"],
+["رفعة سمانة واقف","أرجل","جهاز","مبتدئ","calf raise سمانة"],
+["سمانة جالس","أرجل","جهاز","مبتدئ","seated calf"],
+["سكوات بلغاري","أرجل","دامبل","متقدم","bulgarian split squat"],
+["هيب ثراست","أرجل","بار","متوسط","hip thrust"],
+["كتف بار أمامي","أكتاف","بار","متوسط","shoulder press كتف"],
+["كتف دامبل","أكتاف","دامبل","مبتدئ","dumbbell shoulder press"],
+["رفرفة جانبي","أكتاف","دامبل","مبتدئ","lateral raise رفرفة"],
+["رفرفة أمامي","أكتاف","دامبل","مبتدئ","front raise"],
+["رفرفة عالي كابل","أكتاف","كابل","مبتدئ","rear delt كتف خلفي"],
+["شراغ دامبل","أكتاف","دامبل","متوسط","shrug ترابيس"],
+["أوبرايت","أكتاف","بار","متوسط","upright row"],
+["بايسبس بار","ذراع","بار","مبتدئ","biceps curl باي"],
+["بايسبس دامبل","ذراع","دامبل","مبتدئ","dumbbell curl"],
+["هامر كيرل","ذراع","دامبل","مبتدئ","hammer curl"],
+["بايسبس مطرقة كابل","ذراع","كابل","مبتدئ","cable curl"],
+["تركيز باي","ذراع","دامبل","متوسط","concentration curl"],
+["بريتشر","ذراع","جهاز","متوسط","preacher curl"],
+["تراي كابل","ذراع","كابل","مبتدئ","triceps pushdown تراي"],
+["تراي فرنسي","ذراع","دامبل","متوسط","french press"],
+["تراي دامبل خلف الرأس","ذراع","دامبل","متوسط","overhead extension"],
+["ديبس تراي","ذراع","وزن الجسم","متوسط","bench dips"],
+["كيك باك","ذراع","دامبل","متوسط","kickback"],
+["بلانك","بطن","وزن الجسم","مبتدئ","plank"],
+["بلانك جانبي","بطن","وزن الجسم","متوسط","side plank"],
+["كرانش","بطن","وزن الجسم","مبتدئ","crunch"],
+["رفع أرجل معلق","بطن","وزن الجسم","متقدم","leg raise"],
+["رفع أرجل أرضي","بطن","وزن الجسم","مبتدئ","lying leg raise"],
+["كابل كرنش","بطن","كابل","متوسط","cable crunch"],
+["وود شوب","بطن","كابل","متوسط","wood chop"],
+["رول أوت","بطن","وزن الجسم","متقدم","ab wheel"],
+["ماونتن كلايمر","بطن","وزن الجسم","مبتدئ","mountain climber"],
+["مشي سريع","كارديو","وزن الجسم","مبتدئ","walking مشي"],
+["جري","كارديو","وزن الجسم","مبتدئ","running"],
+["دراجة ثابتة","كارديو","جهاز","مبتدئ","bike دراجة"],
+["تريد ميل","كارديو","جهاز","مبتدئ","treadmill"],
+["نط حبل","كارديو","أدوات","متوسط","jump rope حبل"],
+["إليبتيكال","كارديو","جهاز","مبتدئ","elliptical"],
+["بيربي","كارديو","وزن الجسم","متقدم","burpee"],
+["تجديف جهاز","كارديو","جهاز","متوسط","rowing"],
+["هيت HIIT","كارديو","وزن الجسم","متقدم","hiit"],
+["سكوات وزن الجسم","أرجل","وزن الجسم","مبتدئ","bodyweight squat"],
+["ضغط كتف وزن الجسم","أكتاف","وزن الجسم","متوسط","pike push up"]
+];
+const MUSCLES = ["الكل","صدر","ظهر","أرجل","أكتاف","ذراع","بطن","كارديو"];
+
+/* food data ported from the coach's Olympic Gym app */
+const OG_FOODS = [["فخذ دجاج مشوي (بدون جلد)","بروتين",172,24.0,0.0,8.0,"100 جم",100,"grilled chicken thigh (no skin)"],["فخذ دجاج مسلوق (بدون جلد)","بروتين",155,22.0,0.0,7.0,"100 جم",100,"boiled chicken thigh (no skin)"],["دجاج كامل مشوي (بدون جلد)","بروتين",190,27.0,0.0,9.0,"100 جم",100,"whole grilled chicken (no skin)"],["صدر دجاج مفروم مشوي","بروتين",148,28.0,0.0,4.0,"100 جم",100,"grilled ground chicken"],["كبدة دجاج مشوية","بروتين",172,27.0,1.0,6.0,"100 جم",100,"grilled chicken liver"],["قانصة دجاج مسلوقة","بروتين",154,26.0,0.0,5.0,"100 جم",100,"boiled chicken gizzard"],["صدر ديك رومي مشوي","بروتين",135,30.0,0.0,1.0,"100 جم",100,"grilled turkey breast"],["فخذ ديك رومي مشوي","بروتين",174,26.0,0.0,7.0,"100 جم",100,"grilled turkey thigh"],["ديك رومي مفروم مشوي","بروتين",149,22.0,0.0,6.0,"100 جم",100,"grilled ground turkey"],["صدر بط مشوي (بدون جلد)","بروتين",201,23.0,0.0,11.0,"100 جم",100,"grilled duck breast (no skin)"],["دراع دجاج مشوي (بدون جلد)","بروتين",179,25.0,0.0,8.0,"100 جم",100,"grilled chicken drumstick (no skin)"],["لحم أحمر مشوي","بروتين",195,27.0,0.0,9.0,"100 جم",100,"grilled red meat"],["كبدة مشوية","بروتين",180,28.0,3.0,6.0,"100 جم",100,"grilled liver"],["لحم بقري مفروم (95% خالي دهن)","بروتين",152,26.0,0.0,5.0,"100 جم",100,"ground beef 95% lean"],["لحم بقري مفروم (90% خالي دهن)","بروتين",176,26.0,0.0,8.0,"100 جم",100,"ground beef 90% lean"],["لحم بقري مفروم (80% خالي دهن)","بروتين",215,24.0,0.0,13.0,"100 جم",100,"ground beef 80% lean"],["ستيك سيرلوين مشوي","بروتين",207,27.0,0.0,10.0,"100 جم",100,"grilled sirloin steak"],["ستيك فيليه مشوي","بروتين",192,28.0,0.0,8.0,"100 جم",100,"grilled filet steak"],["ستيك ريب آي مشوي","بروتين",291,24.0,0.0,21.0,"100 جم",100,"grilled ribeye steak"],["لحم بقري برازولا (مشوي جاف)","بروتين",151,29.0,0.0,3.0,"100 جم",100,"bresaola (dry cured beef)"],["لحم عجل مشوي (فيليه)","بروتين",172,30.0,0.0,5.0,"100 جم",100,"grilled veal fillet"],["لحم بقري مسلوق (صدر)","بروتين",230,26.0,0.0,14.0,"100 جم",100,"boiled beef brisket"],["لحم غنم فخذ مشوي","بروتين",231,28.0,0.0,13.0,"100 جم",100,"grilled lamb leg"],["لحم غنم كتف مشوي","بروتين",258,25.0,0.0,17.0,"100 جم",100,"grilled lamb shoulder"],["لحم غنم مفروم مشوي","بروتين",260,24.0,0.0,18.0,"100 جم",100,"grilled ground lamb"],["لحم ضأن ريش مشوي","بروتين",294,24.0,0.0,21.0,"100 جم",100,"لحم ضأن ريش مشوي"],["لحم جمل مشوي","بروتين",160,27.0,0.0,5.0,"100 جم",100,"لحم جمل مشوي"],["كبدة بقري مشوية","بروتين",191,29.0,5.0,5.0,"100 جم",100,"كبدة بقري مشوية"],["كبدة غنم مشوية","بروتين",193,30.0,3.0,7.0,"100 جم",100,"كبدة غنم مشوية"],["قلب بقري مشوي","بروتين",175,29.0,0.1,6.0,"100 جم",100,"قلب بقري مشوي"],["لسان بقري مسلوق","بروتين",284,23.0,0.0,20.0,"100 جم",100,"لسان بقري مسلوق"],["لحم بقري مجفف (بيف جيركي)","بروتين",300,33.0,11.0,12.0,"100 جم",100,"لحم بقري مجفف (بيف جيركي)"],["سمك مشوي","بروتين",145,27.0,0.0,3.5,"100 جم",100,"grilled fish"],["سمك سلمون مشوي","بروتين",208,25.0,0.0,12.0,"100 جم",100,"سمك سلمون مشوي"],["سمك سلمون مسلوق","بروتين",195,27.0,0.0,9.0,"100 جم",100,"سمك سلمون مسلوق"],["سمك تونة طازج مشوي","بروتين",184,30.0,0.0,6.0,"100 جم",100,"سمك تونة طازج مشوي"],["سمك تونة (علبة بالماء)","بروتين",116,26.0,0.0,1.0,"100 جم",100,"سمك تونة (علبة بالماء)"],["سمك تونة (علبة بالزيت مصفاة)","بروتين",198,29.0,0.0,9.0,"100 جم",100,"سمك تونة (علبة بالزيت مصفاة)"],["سمك بلطي / تيلابيا مشوي","بروتين",128,26.0,0.0,2.7,"100 جم",100,"سمك بلطي / تيلابيا مشوي"],["سمك دنيس مشوي","بروتين",146,29.0,0.0,3.0,"100 جم",100,"سمك دنيس مشوي"],["سمك قاروص مشوي","بروتين",136,28.0,0.0,2.5,"100 جم",100,"سمك قاروص مشوي"],["سمك الهامور مشوي","بروتين",143,28.0,0.0,3.0,"100 جم",100,"سمك الهامور مشوي"],["سمك بوري مشوي","بروتين",176,26.0,0.0,7.0,"100 جم",100,"سمك بوري مشوي"],["سمك أبو سيف مشوي","بروتين",172,28.0,0.0,6.0,"100 جم",100,"سمك أبو سيف مشوي"],["سمك المكريل (إسقمري) مشوي","بروتين",239,24.0,0.0,15.0,"100 جم",100,"سمك المكريل (إسقمري) مشوي"],["سمك الهيك مشوي","بروتين",113,23.0,0.0,2.0,"100 جم",100,"سمك الهيك مشوي"],["سمك أنشوفة (معلبة بالزيت)","بروتين",210,29.0,0.0,10.0,"100 جم",100,"سمك أنشوفة (معلبة بالزيت)"],["سمك الكبريتو (صنّار) مشوي","بروتين",138,28.0,0.0,3.0,"100 جم",100,"سمك الكبريتو (صنّار) مشوي"],["سمك السردين مشوي","بروتين",208,25.0,0.0,11.0,"100 جم",100,"سمك السردين مشوي"],["سمك السردين (معلب بالماء)","بروتين",136,24.0,0.0,4.0,"100 جم",100,"canned sardines in water"],["روبيان مسلوق","بروتين",99,24.0,0.0,0.3,"100 جم",100,"روبيان مسلوق"],["روبيان مشوي على الفحم","بروتين",112,24.0,1.0,1.5,"100 جم",100,"روبيان مشوي على الفحم"],["كابوريا مسلوقة","بروتين",97,19.0,0.0,2.0,"100 جم",100,"كابوريا مسلوقة"],["جمبري تايجر مشوي","بروتين",106,20.0,1.0,2.0,"100 جم",100,"جمبري تايجر مشوي"],["حبار مشوي","بروتين",148,27.0,5.0,2.0,"100 جم",100,"grilled squid"],["أخطبوط مسلوق","بروتين",164,30.0,4.0,2.0,"100 جم",100,"أخطبوط مسلوق"],["بلح البحر مسلوق","بروتين",172,24.0,7.0,4.0,"100 جم",100,"boiled mussels"],["كلاماري (بدون تحمير)","بروتين",92,16.0,3.0,1.4,"100 جم",100,"كلاماري (بدون تحمير)"],["جبن قريش (كوتاج)","ألبان",98,11.0,3.4,4.3,"100 جم",100,"جبن قريش (كوتاج)"],["جبن قريش خالي دسم","ألبان",72,12.0,3.5,0.3,"100 جم",100,"جبن قريش خالي دسم"],["زبادي يوناني خالي دسم (0%)","ألبان",59,10.0,3.6,0.4,"100 جم",100,"زبادي يوناني خالي دسم (0%)"],["زبادي يوناني كامل الدسم","ألبان",97,9.0,3.8,5.0,"100 جم",100,"زبادي يوناني كامل الدسم"],["جبن موزاريلا خالي دسم","ألبان",149,22.0,7.0,3.5,"100 جم",100,"جبن موزاريلا خالي دسم"],["جبن أبيض دمياطي","ألبان",250,18.0,2.0,19.0,"100 جم",100,"جبن أبيض دمياطي"],["جبن فيتا","ألبان",264,14.0,4.0,21.0,"100 جم",100,"جبن فيتا"],["ريكوتا خالي دسم","ألبان",136,11.0,5.0,8.0,"100 جم",100,"ريكوتا خالي دسم"],["عدس أحمر مسلوق","بروتين",116,9.0,20.0,0.4,"100 جم",100,"عدس أحمر مسلوق"],["عدس أخضر مسلوق","بروتين",116,9.0,20.0,0.4,"100 جم",100,"عدس أخضر مسلوق"],["حمص مسلوق","بروتين",164,9.0,27.0,2.6,"100 جم",100,"حمص مسلوق"],["فول مدمس","بروتين",110,8.0,20.0,0.4,"100 جم",100,"foul medames (fava beans)"],["فاصوليا بيضاء مسلوقة","بروتين",139,9.0,25.0,0.4,"100 جم",100,"فاصوليا بيضاء مسلوقة"],["فاصوليا حمراء مسلوقة","بروتين",127,9.0,23.0,0.5,"100 جم",100,"فاصوليا حمراء مسلوقة"],["فاصوليا سوداء مسلوقة","بروتين",132,9.0,24.0,0.5,"100 جم",100,"فاصوليا سوداء مسلوقة"],["بازلاء صفراء مسلوقة","بروتين",118,8.0,21.0,0.4,"100 جم",100,"بازلاء صفراء مسلوقة"],["لوبيا مسلوقة","بروتين",116,8.0,21.0,0.4,"100 جم",100,"لوبيا مسلوقة"],["توفو صلب","بروتين",76,8.0,1.9,4.8,"100 جم",100,"firm tofu"],["توفو طري","بروتين",55,6.0,1.4,3.0,"100 جم",100,"توفو طري"],["إيداماي (فول الصويا أخضر)","بروتين",122,11.0,9.0,5.0,"100 جم",100,"إيداماي (فول الصويا أخضر)"],["بروتين نباتي مُعاد تشكيله (سويا)","بروتين",127,12.0,15.0,1.0,"100 جم",100,"textured vegetable protein (soy)"],["سيتان (بروتين القمح)","بروتين",160,25.0,9.0,2.0,"100 جم",100,"seitan (wheat protein)"],["بروتين مصل اللبن (واي — سكوب 30غ)","بروتين",120,25.0,3.0,1.5,"100 جم",100,"whey protein (30g scoop)"],["كازين بروتين (سكوب 30غ)","بروتين",120,24.0,4.0,1.0,"100 جم",100,"casein protein (30g scoop)"],["بروتين البيض المجفف","بروتين",382,77.0,4.0,7.0,"100 جم",100,"dried egg white protein"],["بروتين نباتي مختلط (سكوب)","بروتين",120,22.0,5.0,2.0,"100 جم",100,"mixed plant protein (scoop)"],["بروتين البازلاء (سكوب)","بروتين",115,24.0,2.0,1.5,"100 جم",100,"pea protein (scoop)"],["بروتين الأرز البني (سكوب)","بروتين",110,23.0,3.0,1.5,"100 جم",100,"brown rice protein (scoop)"],["بروتين سويا خالص (سكوب)","بروتين",105,22.0,2.0,1.0,"100 جم",100,"pure soy protein (scoop)"],["أرز أبيض مسلوق","كارب",130,2.7,28.0,0.3,"100 جم",100,"أرز أبيض مسلوق"],["أرز بني مسلوق","كارب",112,2.6,23.0,0.9,"100 جم",100,"أرز بني مسلوق"],["أرز بسمتي أبيض مسلوق","كارب",121,3.5,25.0,0.4,"100 جم",100,"أرز بسمتي أبيض مسلوق"],["أرز بسمتي بني مسلوق","كارب",111,3.0,22.0,1.1,"100 جم",100,"أرز بسمتي بني مسلوق"],["أرز ياسمين مسلوق","كارب",129,3.0,28.0,0.3,"100 جم",100,"أرز ياسمين مسلوق"],["أرز مصري مسلوق","كارب",127,2.5,27.0,0.2,"100 جم",100,"أرز مصري مسلوق"],["شوفان مطبوخ بالماء","كارب",71,2.5,12.0,1.5,"100 جم",100,"oatmeal cooked in water"],["شوفان جاف (خام)","كارب",389,17.0,66.0,7.0,"100 جم",100,"dry oats (raw)"],["شوفان فوري مطبوخ","كارب",68,2.4,12.0,1.4,"100 جم",100,"شوفان فوري مطبوخ"],["كينوا مسلوقة","كارب",120,4.4,21.0,1.9,"100 جم",100,"كينوا مسلوقة"],["برغل مسلوق","كارب",83,3.0,19.0,0.2,"100 جم",100,"برغل مسلوق"],["كسكس مسلوق","كارب",112,3.8,23.0,0.2,"100 جم",100,"كسكس مسلوق"],["فريك مسلوق","كارب",105,4.0,22.0,0.5,"100 جم",100,"فريك مسلوق"],["أرز كاوليفلور (مطبوخ)","كارب",25,2.0,5.0,0.3,"100 جم",100,"أرز كاوليفلور (مطبوخ)"],["حنطة سوداء (بكويت) مسلوقة","كارب",92,3.4,20.0,0.6,"100 جم",100,"حنطة سوداء (بكويت) مسلوقة"],["شعير مسلوق","كارب",123,2.3,28.0,0.4,"100 جم",100,"شعير مسلوق"],["دخن مسلوق","كارب",119,3.5,23.0,1.0,"100 جم",100,"دخن مسلوق"],["أرز أسود مسلوق","كارب",160,4.0,33.0,1.5,"100 جم",100,"أرز أسود مسلوق"],["أرز أحمر مسلوق","كارب",119,3.0,25.0,1.0,"100 جم",100,"أرز أحمر مسلوق"],["معكرونة سباغيتي مسلوقة","كارب",158,5.8,31.0,0.9,"100 جم",100,"معكرونة سباغيتي مسلوقة"],["معكرونة بيني مسلوقة","كارب",158,5.8,31.0,0.9,"100 جم",100,"معكرونة بيني مسلوقة"],["معكرونة قمح كامل مسلوقة","كارب",124,5.3,26.0,0.5,"100 جم",100,"معكرونة قمح كامل مسلوقة"],["نودلز أرز مسلوقة","كارب",108,1.8,25.0,0.2,"100 جم",100,"نودلز أرز مسلوقة"],["بطاطس بيضاء مسلوقة","كارب",87,1.9,20.0,0.1,"100 جم",100,"بطاطس بيضاء مسلوقة"],["بطاطس مشوية في الفرن","كارب",93,2.5,21.0,0.1,"100 جم",100,"بطاطس مشوية في الفرن"],["بطاطس مهروسة (بدون زبدة)","كارب",83,2.0,18.0,0.6,"100 جم",100,"بطاطس مهروسة (بدون زبدة)"],["بطاطا حلوة مسلوقة","كارب",86,1.6,20.0,0.1,"100 جم",100,"boiled sweet potato"],["بطاطا حلوة مشوية","كارب",103,2.3,24.0,0.1,"100 جم",100,"baked sweet potato"],["بطاطا حلوة أرجوانية مسلوقة","كارب",82,1.5,19.0,0.1,"100 جم",100,"بطاطا حلوة أرجوانية مسلوقة"],["كاسافا مسلوقة","كارب",160,1.4,38.0,0.3,"100 جم",100,"كاسافا مسلوقة"],["جزر مسلوق","كارب",35,0.8,8.2,0.2,"100 جم",100,"جزر مسلوق"],["بنجر أحمر مسلوق","كارب",44,1.7,10.0,0.2,"100 جم",100,"بنجر أحمر مسلوق"],["لفت مسلوق","كارب",22,1.1,5.0,0.1,"100 جم",100,"لفت مسلوق"],["يام مسلوق","كارب",118,1.5,28.0,0.1,"100 جم",100,"boiled yam"],["ذرة صفراء مسلوقة","كارب",96,3.4,21.0,1.5,"100 جم",100,"ذرة صفراء مسلوقة"],["ذرة بيضاء مسلوقة","كارب",86,3.0,19.0,1.0,"100 جم",100,"ذرة بيضاء مسلوقة"],["ذرة (علبة مصفاة)","كارب",82,2.7,18.0,0.9,"100 جم",100,"ذرة (علبة مصفاة)"],["فشار بدون زيت","كارب",375,11.0,74.0,4.5,"100 جم",100,"فشار بدون زيت"],["دقيق ذرة","كارب",363,7.0,77.0,3.6,"100 جم",100,"corn flour"],["نشا ذرة","كارب",381,0.3,91.0,0.1,"100 جم",100,"corn starch"],["حبوب كورن فليكس","كارب",357,7.5,80.0,0.4,"100 جم",100,"حبوب كورن فليكس"],["تفاح أحمر","فاكهة",52,0.3,14.0,0.2,"100 جم",100,"تفاح أحمر"],["تفاح أخضر","فاكهة",52,0.3,14.0,0.2,"100 جم",100,"تفاح أخضر"],["برتقال","فاكهة",47,0.9,12.0,0.1,"100 جم",100,"برتقال"],["يوسفي (مندرين)","فاكهة",53,0.8,13.0,0.3,"100 جم",100,"يوسفي (مندرين)"],["ليمون أصفر","فاكهة",29,1.1,9.0,0.3,"100 جم",100,"ليمون أصفر"],["جريب فروت","فاكهة",42,0.8,11.0,0.1,"100 جم",100,"جريب فروت"],["مانجو","فاكهة",60,0.8,15.0,0.4,"100 جم",100,"مانجو"],["بابايا","فاكهة",43,0.5,11.0,0.3,"100 جم",100,"بابايا"],["أناناس","فاكهة",50,0.5,13.0,0.1,"100 جم",100,"أناناس"],["فراولة طازجة","فاكهة",32,0.7,7.7,0.3,"100 جم",100,"fresh strawberries"],["توت أزرق (بلوبيري)","فاكهة",57,0.7,14.0,0.3,"100 جم",100,"توت أزرق (بلوبيري)"],["توت بري (راسبيري)","فاكهة",52,1.2,12.0,0.7,"100 جم",100,"توت بري (راسبيري)"],["عنب أخضر","فاكهة",67,0.6,17.0,0.4,"100 جم",100,"green grapes"],["عنب أسود","فاكهة",69,0.7,18.0,0.2,"100 جم",100,"عنب أسود"],["بطيخ أحمر","فاكهة",30,0.6,7.6,0.2,"100 جم",100,"بطيخ أحمر"],["شمام","فاكهة",34,0.8,8.2,0.2,"100 جم",100,"شمام"],["خوخ","فاكهة",39,0.9,10.0,0.3,"100 جم",100,"خوخ"],["كمثرى","فاكهة",57,0.4,15.0,0.1,"100 جم",100,"كمثرى"],["تمر مجفف (مدجول)","فاكهة",277,1.8,75.0,0.2,"100 جم",100,"تمر مجفف (مدجول)"],["مشمش مجفف","فاكهة",241,3.4,63.0,0.5,"100 جم",100,"dried apricots"],["زبيب","فاكهة",299,3.1,79.0,0.5,"100 جم",100,"زبيب"],["إجاص","فاكهة",57,0.4,15.0,0.1,"100 جم",100,"إجاص"],["تين طازج","فاكهة",74,0.8,19.0,0.3,"100 جم",100,"تين طازج"],["كيوي","فاكهة",61,1.1,15.0,0.5,"100 جم",100,"كيوي"],["رمان","فاكهة",83,1.7,19.0,1.2,"100 جم",100,"رمان"],["بروكلي مسلوق","خضار",35,2.4,7.2,0.4,"100 جم",100,"steamed broccoli"],["قرنبيط مسلوق","خضار",25,1.9,5.0,0.3,"100 جم",100,"قرنبيط مسلوق"],["سبانخ مطبوخة","خضار",23,3.0,3.8,0.3,"100 جم",100,"سبانخ مطبوخة"],["سبانخ طازجة","خضار",23,2.9,3.6,0.4,"100 جم",100,"fresh spinach"],["خيار طازج","خضار",16,0.7,3.6,0.1,"100 جم",100,"fresh cucumber"],["طماطم طازجة","خضار",18,0.9,3.9,0.2,"100 جم",100,"fresh tomatoes"],["فلفل أخضر","خضار",20,0.9,4.6,0.2,"100 جم",100,"green bell pepper"],["فلفل أحمر","خضار",31,1.0,7.2,0.3,"100 جم",100,"red bell pepper"],["فلفل أصفر","خضار",27,1.0,6.3,0.2,"100 جم",100,"فلفل أصفر"],["كوسة مسلوقة","خضار",17,1.2,3.5,0.3,"100 جم",100,"كوسة مسلوقة"],["فاصوليا خضراء مسلوقة","خضار",35,1.9,8.0,0.1,"100 جم",100,"فاصوليا خضراء مسلوقة"],["ملوخية مطبوخة","خضار",44,4.7,8.1,0.6,"100 جم",100,"ملوخية مطبوخة"],["بصل نيئ","خضار",40,1.1,9.3,0.1,"100 جم",100,"بصل نيئ"],["ثوم مفروم","خضار",149,6.4,33.0,0.5,"100 جم",100,"ثوم مفروم"],["خس رومين","خضار",17,1.2,3.3,0.3,"100 جم",100,"خس رومين"],["كرنب أبيض مطبوخ","خضار",23,1.3,5.4,0.1,"100 جم",100,"كرنب أبيض مطبوخ"],["كرنب أخضر نيئ","خضار",25,1.3,5.8,0.1,"100 جم",100,"كرنب أخضر نيئ"],["فطر مطبوخ","خضار",28,2.2,5.3,0.3,"100 جم",100,"فطر مطبوخ"],["فطر طازج","خضار",22,3.1,3.3,0.3,"100 جم",100,"fresh mushrooms"],["باذنجان مشوي","خضار",35,0.8,8.7,0.2,"100 جم",100,"grilled eggplant"],["بازلاء مسلوقة","خضار",84,5.4,15.0,0.4,"100 جم",100,"بازلاء مسلوقة"],["قلقاس / تارو مسلوق","خضار",142,0.5,35.0,0.1,"100 جم",100,"قلقاس / تارو مسلوق"],["أرتيشوك مسلوق","خضار",53,3.0,12.0,0.2,"100 جم",100,"أرتيشوك مسلوق"],["هليون مسلوق","خضار",22,2.4,4.1,0.2,"100 جم",100,"boiled asparagus"],["خرشوف","خضار",53,3.0,12.0,0.2,"100 جم",100,"خرشوف"],["زيت زيتون بكر ممتاز","مكسرات",884,0.0,0.0,100.0,"100 جم",100,"extra virgin olive oil"],["زيت جوز الهند","مكسرات",862,0.0,0.0,100.0,"100 جم",100,"coconut oil"],["زيت أفوكادو","مكسرات",884,0.0,0.0,100.0,"100 جم",100,"avocado oil"],["زيت الكتان","مكسرات",884,0.0,0.0,100.0,"100 جم",100,"flaxseed oil"],["زيت السمسم","مكسرات",884,0.0,0.0,100.0,"100 جم",100,"sesame oil"],["زيت بذور العنب","مكسرات",884,0.0,0.0,100.0,"100 جم",100,"grapeseed oil"],["زيت جوز","مكسرات",884,0.0,0.0,100.0,"100 جم",100,"walnut oil"],["زيت السمن البلدي (غي)","مكسرات",900,0.0,0.0,100.0,"100 جم",100,"clarified butter (ghee)"],["زبدة غير مملحة","مكسرات",717,0.9,0.1,81.0,"100 جم",100,"unsalted butter"],["لوز خام","مكسرات",579,21.0,22.0,50.0,"100 جم",100,"raw almonds"],["لوز محمص (بدون ملح)","مكسرات",598,21.0,20.0,52.0,"100 جم",100,"لوز محمص (بدون ملح)"],["جوز","مكسرات",654,15.0,14.0,65.0,"100 جم",100,"جوز"],["جوز البقان (بيكان)","مكسرات",691,9.0,14.0,72.0,"100 جم",100,"جوز البقان (بيكان)"],["كاجو خام","مكسرات",553,15.0,33.0,44.0,"100 جم",100,"raw cashews"],["كاجو محمص","مكسرات",574,16.0,33.0,46.0,"100 جم",100,"كاجو محمص"],["فستق حلبي","مكسرات",560,20.0,28.0,45.0,"100 جم",100,"فستق حلبي"],["بندق","مكسرات",628,15.0,17.0,61.0,"100 جم",100,"بندق"],["ماكاديميا","مكسرات",718,8.0,14.0,76.0,"100 جم",100,"ماكاديميا"],["فول سوداني خام","مكسرات",567,26.0,16.0,49.0,"100 جم",100,"فول سوداني خام"],["فول سوداني محمص","مكسرات",585,24.0,21.0,50.0,"100 جم",100,"فول سوداني محمص"],["زبدة اللوز الطبيعية","مكسرات",614,21.0,19.0,56.0,"100 جم",100,"natural almond butter"],["زبدة الفول السوداني الطبيعية","مكسرات",598,25.0,20.0,51.0,"100 جم",100,"natural peanut butter"],["زبدة الكاجو","مكسرات",587,17.0,27.0,48.0,"100 جم",100,"cashew butter"],["طحينة سمسم","مكسرات",595,17.0,21.0,54.0,"100 جم",100,"sesame tahini"],["بذور السمسم","مكسرات",573,18.0,23.0,50.0,"100 جم",100,"sesame seeds"],["بذور عباد الشمس","مكسرات",584,21.0,20.0,51.0,"100 جم",100,"sunflower seeds"],["بذور اليقطين (قرع)","مكسرات",559,30.0,11.0,49.0,"100 جم",100,"pumpkin seeds"],["بذور الكتان المطحونة","مكسرات",534,18.0,29.0,42.0,"100 جم",100,"ground flaxseeds"],["بذور الشيا","مكسرات",486,17.0,42.0,31.0,"100 جم",100,"chia seeds"],["بذور القنب","مكسرات",553,32.0,9.0,49.0,"100 جم",100,"hemp seeds"],["جوز الهند المبشور (غير محلى)","مكسرات",660,7.0,25.0,64.0,"100 جم",100,"جوز الهند المبشور (غير محلى)"],["أفوكادو طازج","مكسرات",160,2.0,9.0,15.0,"100 جم",100,"fresh avocado"],["زيتون أخضر","مكسرات",115,0.8,6.0,11.0,"100 جم",100,"green olives"],["زيتون أسود","مكسرات",115,0.8,6.0,11.0,"100 جم",100,"black olives"],["جبن شيدر كامل الدسم","مكسرات",402,25.0,1.3,33.0,"100 جم",100,"full-fat cheddar cheese"],["جبن جودة كامل الدسم","مكسرات",356,25.0,2.2,27.0,"100 جم",100,"full-fat gouda cheese"],["جبن بارميزان مبشور","مكسرات",431,38.0,4.0,29.0,"100 جم",100,"grated parmesan cheese"],["كريم تشيز (جبن كريمي)","مكسرات",342,6.0,4.0,34.0,"100 جم",100,"cream cheese"],["قشطة حامضة","مكسرات",198,2.4,4.6,19.0,"100 جم",100,"sour cream"],["قشطة مزرعة (هيفي كريم)","مكسرات",340,2.8,2.8,36.0,"100 جم",100,"heavy whipping cream"],["زبدة الشيا والبذور","مكسرات",470,15.0,35.0,35.0,"100 جم",100,"chia & seed butter"],["صفار البيض","مكسرات",322,16.0,3.6,27.0,"100 جم",100,"egg yolk"],["كارب","بروتين",380,0.0,95.0,0.0,"100 جم",100,"carb powder"],["كرياتين","بروتين",0,0.0,0.0,0.0,"100 جم",100,"creatine"],["واي بروتين","بروتين",120,25.0,3.0,1.5,"100 جم",100,"whey protein"],["كازين","بروتين",120,24.0,4.0,1.0,"100 جم",100,"casein"],["BCAA","بروتين",25,5.0,1.0,0.0,"100 جم",100,"bcaa"],["جلوتامين","بروتين",20,5.0,0.0,0.0,"100 جم",100,"glutamine"],["أوميجا 3","بروتين",10,0.0,0.0,1.0,"100 جم",100,"omega 3"],["برى ووركاوت","بروتين",10,0.0,2.0,0.0,"100 جم",100,"pre-workout"],["إل-كارنتين","بروتين",4,1.0,0.0,0.0,"100 جم",100,"l-carnitine"],["كرياتين مونوهيدرات (5غ)","بروتين",0,0.0,0.0,0.0,"100 جم",100,"creatine monohydrate (5g)"],["دكستروز / جلوكوز","بروتين",364,0.0,91.0,0.0,"100 جم",100,"dextrose / glucose"],["مالتوديكسترين","بروتين",380,0.0,95.0,0.0,"100 جم",100,"مالتوديكسترين"],["BCAA (بودرة)","بروتين",25,5.0,1.0,0.0,"100 جم",100,"bcaa (powder)"],["جلوتامين (بودرة)","بروتين",20,5.0,0.0,0.0,"100 جم",100,"glutamine (powder)"],["أوميجا 3 (كبسول)","بروتين",10,0.0,0.0,1.0,"100 جم",100,"أوميجا 3 (كبسول)"],["دبس قصب","بروتين",290,0.0,74.0,0.1,"100 جم",100,"molasses"],["عسل نحل طبيعي","بروتين",304,0.3,82.0,0.0,"100 جم",100,"natural honey"],["كبسة دجاج (أرز ودجاج)","أطباق مصرية",180,12.0,22.0,5.0,"100 جم",100,"كبسة دجاج (أرز ودجاج)"],["كبسة لحم","أطباق مصرية",210,14.0,22.0,7.0,"100 جم",100,"كبسة لحم"],["مجبوس دجاج","أطباق مصرية",175,11.0,21.0,5.0,"100 جم",100,"مجبوس دجاج"],["مندي دجاج","أطباق مصرية",220,18.0,18.0,8.0,"100 جم",100,"مندي دجاج"],["مندي لحم","أطباق مصرية",245,16.0,18.0,10.0,"100 جم",100,"مندي لحم"],["هريس (حريس قمح ودجاج)","أطباق مصرية",185,10.0,22.0,5.0,"100 جم",100,"هريس (حريس قمح ودجاج)"],["شاورما دجاج (بدون خبز)","أطباق مصرية",195,20.0,3.0,11.0,"100 جم",100,"شاورما دجاج (بدون خبز)"],["شاورما لحم (بدون خبز)","أطباق مصرية",215,18.0,2.0,14.0,"100 جم",100,"شاورما لحم (بدون خبز)"],["كفتة مشوية","أطباق مصرية",235,22.0,3.0,15.0,"100 جم",100,"كفتة مشوية"],["كفتة مطبوخة بالصلصة","أطباق مصرية",210,19.0,7.0,13.0,"100 جم",100,"كفتة مطبوخة بالصلصة"],["مسخن دجاج (بدون خبز)","أطباق مصرية",230,22.0,5.0,14.0,"100 جم",100,"مسخن دجاج (بدون خبز)"],["دجاج بالكاري","أطباق مصرية",185,18.0,6.0,10.0,"100 جم",100,"دجاج بالكاري"],["ملوخية مع أرز ودجاج","أطباق مصرية",190,13.0,24.0,5.0,"100 جم",100,"ملوخية مع أرز ودجاج"],["فتة حمص","أطباق مصرية",165,8.0,22.0,5.0,"100 جم",100,"فتة حمص"],["فتة دجاج","أطباق مصرية",195,15.0,18.0,7.0,"100 جم",100,"فتة دجاج"],["كشري مصري","أطباق مصرية",155,6.0,30.0,2.5,"100 جم",100,"كشري مصري"],["فلافل مقلية","أطباق مصرية",330,13.0,32.0,18.0,"100 جم",100,"فلافل مقلية"],["فلافل على الهواء (air fryer)","أطباق مصرية",180,10.0,22.0,6.0,"100 جم",100,"فلافل على الهواء (air fryer)"],["كباب تركي مشوي","أطباق مصرية",250,22.0,1.0,17.0,"100 جم",100,"كباب تركي مشوي"],["برياني دجاج","أطباق مصرية",195,13.0,24.0,6.0,"100 جم",100,"برياني دجاج"],["عصيدة قمح","أطباق مصرية",140,4.0,28.0,2.0,"100 جم",100,"عصيدة قمح"],["مرق دجاج (مرقة)","أطباق مصرية",15,2.0,0.5,0.4,"100 جم",100,"مرق دجاج (مرقة)"],["شوربة عدس","أطباق مصرية",80,5.0,12.0,1.0,"100 جم",100,"شوربة عدس"],["شوربة دجاج بالشعيرية","أطباق مصرية",95,8.0,10.0,2.0,"100 جم",100,"شوربة دجاج بالشعيرية"],["وجبة سلطة تونة (بدون مايونيز)","أطباق مصرية",130,18.0,5.0,4.0,"100 جم",100,"وجبة سلطة تونة (بدون مايونيز)"],["حمص بالطحينة","مكسرات",177,8.0,20.0,8.0,"100 جم",100,"hummus with tahini"],["لبنة (زبادي مصفى)","مكسرات",140,9.0,5.0,9.0,"100 جم",100,"labneh (strained yogurt)"],["لبنة بالزيت","مكسرات",180,8.0,4.0,14.0,"100 جم",100,"labneh with olive oil"],["مربى فراولة (قليلة السكر)","مكسرات",85,0.5,20.0,0.1,"100 جم",100,"strawberry jam (low sugar)"],["مايونيز (قليل الدسم)","مكسرات",332,1.0,4.0,35.0,"100 جم",100,"light mayonnaise"],["مايونيز كامل الدسم","مكسرات",680,1.0,0.6,75.0,"100 جم",100,"full-fat mayonnaise"],["كاتشب طماطم","مكسرات",112,1.3,27.0,0.1,"100 جم",100,"tomato ketchup"],["خردل (مستردة)","مكسرات",70,4.4,5.8,3.7,"100 جم",100,"mustard"],["صلصة سريراشا","مكسرات",93,1.7,19.0,0.8,"100 جم",100,"sriracha sauce"],["صلصة الصويا (خفيفة الصوديوم)","مكسرات",53,8.0,5.6,0.1,"100 جم",100,"low-sodium soy sauce"],["خل تفاح","مكسرات",22,0.0,0.9,0.0,"100 جم",100,"apple cider vinegar"],["صلصة الثوم (توم يم)","مكسرات",450,1.0,8.0,48.0,"100 جم",100,"garlic sauce (toum)"],["بابريكا مدخنة","مكسرات",289,14.0,54.0,13.0,"100 جم",100,"بابريكا مدخنة"],["شوكولاتة داكنة (80% كاكاو)","بروتين",598,8.0,46.0,43.0,"100 جم",100,"شوكولاتة داكنة (80% كاكاو)"],["مسحوق الكاكاو الخالص","بروتين",228,20.0,58.0,14.0,"100 جم",100,"مسحوق الكاكاو الخالص"],["ستيفيا (محلي طبيعي)","بروتين",0,0.0,0.0,0.0,"100 جم",100,"ستيفيا (محلي طبيعي)"],["إيريتريتول (محلي)","بروتين",20,0.0,5.0,0.0,"100 جم",100,"إيريتريتول (محلي)"],["حمض الأميني L-كارنيتين","بروتين",4,1.0,0.0,0.0,"100 جم",100,"حمض الأميني l-كارنيتين"],["كافيين (قرص 200مغ)","بروتين",0,0.0,0.0,0.0,"100 جم",100,"كافيين (قرص 200مغ)"],["سيترولين مالات (5غ)","بروتين",14,0.0,3.5,0.0,"100 جم",100,"سيترولين مالات (5غ)"],["بيتا ألانين (3غ)","بروتين",8,2.0,0.0,0.0,"100 جم",100,"بيتا ألانين (3غ)"],["HMB (1.5غ)","بروتين",6,1.5,0.0,0.0,"100 جم",100,"hmb (1.5غ)"],["أرجينين (3غ)","بروتين",12,3.0,0.0,0.0,"100 جم",100,"أرجينين (3غ)"],["تريونين (2غ)","بروتين",8,2.0,0.0,0.0,"100 جم",100,"تريونين (2غ)"],["ZMA (زنك + مغنيسيوم)","بروتين",0,0.0,0.0,0.0,"100 جم",100,"zma (زنك + مغنيسيوم)"],["فيتامين D3 (كبسول)","بروتين",0,0.0,0.0,0.0,"100 جم",100,"فيتامين d3 (كبسول)"],["أوميجا 3 عالي التركيز (كبسول)","بروتين",15,0.0,0.0,1.5,"100 جم",100,"أوميجا 3 عالي التركيز (كبسول)"],["بروتين بار (100غ متوسط)","بروتين",380,30.0,38.0,10.0,"100 جم",100,"بروتين بار (100غ متوسط)"],["حبة طاقة (Energy Gel 30غ)","بروتين",80,0.5,20.0,0.5,"100 جم",100,"حبة طاقة (energy gel 30غ)"],["مشروب رياضي (250مل)","بروتين",63,0.0,15.0,0.0,"100 جم",100,"مشروب رياضي (250مل)"],["كولاجين بودرة (10غ)","بروتين",35,9.0,0.0,0.0,"100 جم",100,"كولاجين بودرة (10غ)"],["تمر مدجول (حبة كبيرة 24غ)","حلويات",66,0.4,18.0,0.1,"100 جم",100,"تمر مدجول (حبة كبيرة 24غ)"],["صودا كراكر (قطعة 10غ)","حلويات",42,0.9,7.0,1.0,"100 جم",100,"صودا كراكر (قطعة 10غ)"],["كيك رز سادة (قطعة 9غ)","حلويات",35,0.8,7.4,0.3,"100 جم",100,"كيك رز سادة (قطعة 9غ)"],["شيبس بطاطس مخبوز (30غ)","حلويات",130,2.0,20.0,5.0,"100 جم",100,"شيبس بطاطس مخبوز (30غ)"],["حلاوة طحينية (30غ)","حلويات",165,4.0,16.0,10.0,"100 جم",100,"حلاوة طحينية (30غ)"],["مقرمشات قمح كامل (30غ)","حلويات",115,3.0,22.0,2.0,"100 جم",100,"مقرمشات قمح كامل (30غ)"],["جرانولا بالمكسرات (50غ)","حلويات",220,5.0,28.0,10.0,"100 جم",100,"جرانولا بالمكسرات (50غ)"],["زبادي + فواكه (200غ)","حلويات",135,9.0,20.0,1.5,"100 جم",100,"زبادي + فواكه (200غ)"],["تفاح + زبدة فول سوداني","حلويات",180,5.0,26.0,8.0,"100 جم",100,"تفاح + زبدة فول سوداني"],["بيض مسلوق + أفوكادو نصف","حلويات",195,9.0,4.0,16.0,"100 جم",100,"بيض مسلوق + أفوكادو نصف"],["خيار + حمص بالطحينة (3 ملاعق)","حلويات",125,6.0,13.0,5.5,"100 جم",100,"cucumber + hummus (3 tbsp)"],["نخالة القمح","كارب",216,16.0,65.0,4.0,"100 جم",100,"نخالة القمح"],["جنين القمح","كارب",360,27.0,52.0,10.0,"100 جم",100,"جنين القمح"],["دقيق كامل القمح","كارب",340,13.0,72.0,2.5,"100 جم",100,"دقيق كامل القمح"],["دقيق شوفان","كارب",375,13.0,68.0,7.0,"100 جم",100,"دقيق شوفان"],["معكرونة من البقوليات مسلوقة","كارب",132,9.0,22.0,1.5,"100 جم",100,"معكرونة من البقوليات مسلوقة"],["نودلز شيراتاكي (100غ)","كارب",9,0.3,2.4,0.2,"100 جم",100,"نودلز شيراتاكي (100غ)"],["خبز العدس (بروتين عالي)","كارب",180,12.0,26.0,3.0,"100 جم",100,"خبز العدس (بروتين عالي)"],["خبز البطاطا الحلوة","كارب",195,5.0,38.0,3.0,"100 جم",100,"خبز البطاطا الحلوة"],["بانكيك الشوفان (بدون سكر)","كارب",230,10.0,35.0,6.0,"100 جم",100,"بانكيك الشوفان (بدون سكر)"],["وافل البروتين","كارب",280,22.0,30.0,7.0,"100 جم",100,"وافل البروتين"],["سمك الكود (قد) مشوي","بروتين",105,23.0,0.0,0.9,"100 جم",100,"سمك الكود (قد) مشوي"],["سمك الباس المخطط مشوي","بروتين",124,23.0,0.0,3.0,"100 جم",100,"سمك الباس المخطط مشوي"],["سمك الفورال (تراوت) مشوي","بروتين",190,26.0,0.0,9.0,"100 جم",100,"سمك الفورال (تراوت) مشوي"],["سمك الزبيدي (بومفريت) مشوي","بروتين",155,25.0,0.0,6.0,"100 جم",100,"سمك الزبيدي (بومفريت) مشوي"],["سمك السنغاري مشوي","بروتين",140,27.0,0.0,3.0,"100 جم",100,"سمك السنغاري مشوي"],["سمك القاروص البحري","بروتين",136,28.0,0.0,2.5,"100 جم",100,"سمك القاروص البحري"],["لحم السمك المدخن (سلمون)","بروتين",177,19.0,0.0,11.0,"100 جم",100,"لحم السمك المدخن (سلمون)"],["كاويار (بيض سمك)","بروتين",264,25.0,4.0,18.0,"100 جم",100,"كاويار (بيض سمك)"],["جبن موزاريلا طازجة","ألبان",280,17.0,2.0,22.0,"100 جم",100,"جبن موزاريلا طازجة"],["جبن الحلوم مشوية","ألبان",321,21.0,0.5,26.0,"100 جم",100,"جبن الحلوم مشوية"],["زبادي عالي البروتين (سكير)","ألبان",65,11.0,4.0,0.5,"100 جم",100,"زبادي عالي البروتين (سكير)"],["كيفير (لبن مخمر 200مل)","ألبان",61,3.5,7.5,2.0,"100 جم",100,"كيفير (لبن مخمر 200مل)"],["جبن قريش بالخيار والأعشاب","ألبان",90,10.0,4.0,3.5,"100 جم",100,"جبن قريش بالخيار والأعشاب"],["بيض كامل + بياض إضافي (3+2)","ألبان",220,26.0,1.0,11.0,"100 جم",100,"بيض كامل + بياض إضافي (3+2)"],["أومليت بالخضروات (بدون زيت)","ألبان",145,12.0,4.0,9.0,"100 جم",100,"أومليت بالخضروات (بدون زيت)"],["بيض مسلوق لين (5 دقائق)","ألبان",155,13.0,1.1,11.0,"100 جم",100,"بيض مسلوق لين (5 دقائق)"],["كركم (ملعقة 5غ)","أطباق مصرية",15,0.5,3.0,0.4,"100 جم",100,"كركم (ملعقة 5غ)"],["زنجبيل طازج (10غ)","أطباق مصرية",8,0.2,1.8,0.1,"100 جم",100,"زنجبيل طازج (10غ)"],["قرفة (ملعقة صغيرة)","أطباق مصرية",6,0.1,2.0,0.1,"100 جم",100,"قرفة (ملعقة صغيرة)"],["حبة البركة (نيجيلا 5غ)","أطباق مصرية",23,1.0,2.5,1.5,"100 جم",100,"حبة البركة (نيجيلا 5غ)"],["الحلبة (بذور 5غ)","أطباق مصرية",12,0.9,2.2,0.4,"100 جم",100,"الحلبة (بذور 5غ)"],["فلفل أسود مطحون","أطباق مصرية",251,10.0,64.0,3.0,"100 جم",100,"فلفل أسود مطحون"],["كمون مطحون","أطباق مصرية",375,18.0,44.0,22.0,"100 جم",100,"كمون مطحون"],["إكليل الجبل (روزماري)","أطباق مصرية",131,3.0,21.0,5.9,"100 جم",100,"rosemary"],["سلطة خضراء بزيت الزيتون","خضار",75,1.5,4.0,6.0,"100 جم",100,"green salad with olive oil"],["سلطة فتوش","خضار",90,2.5,14.0,3.0,"100 جم",100,"fattoush salad"],["سلطة تبولة (بدون خبز)","خضار",80,3.0,12.0,2.5,"100 جم",100,"tabbouleh (no bread)"],["سلطة سيزر (بدون كروتون)","خضار",110,5.0,4.0,9.0,"100 جم",100,"caesar salad (no croutons)"],["سلطة سيزر كاملة (مع كروتون)","خضار",175,6.0,15.0,11.0,"100 جم",100,"caesar salad (with croutons)"],["سلطة يونانية (خضار + زيتون + جبن فيتا)","خضار",140,5.0,8.0,10.0,"100 جم",100,"greek salad (veggies, olives, feta)"],["سلطة روكيت بالبارميزان","خضار",120,6.0,4.0,9.0,"100 جم",100,"rocket salad with parmesan"],["سلطة الكول سلو (كرنب + جزر)","خضار",95,1.5,10.0,5.5,"100 جم",100,"coleslaw (cabbage, carrot)"],["سلطة الكول سلو (خالي دسم)","خضار",55,1.5,10.0,1.0,"100 جم",100,"light coleslaw (low fat)"],["سلطة تونة وخضار","خضار",130,18.0,5.0,4.0,"100 جم",100,"tuna & vegetable salad"],["سلطة دجاج مشوي وخضار","خضار",160,22.0,6.0,5.0,"100 جم",100,"grilled chicken & veggie salad"],["سلطة السلمون المدخن","خضار",155,15.0,5.0,8.0,"100 جم",100,"smoked salmon salad"],["سلطة العدس والبقدونس","خضار",120,8.0,18.0,2.0,"100 جم",100,"lentil & parsley salad"],["سلطة الفاصولياء البيضاء","خضار",130,8.0,20.0,2.5,"100 جم",100,"white bean salad"],["سلطة الحمص بالخضار الطازجة","خضار",145,7.0,22.0,3.0,"100 جم",100,"chickpea & fresh veggie salad"],["سلطة الأفوكادو والطماطم","خضار",160,2.5,7.0,13.0,"100 جم",100,"avocado & tomato salad"],["سلطة الكينوا والخضار","خضار",170,6.0,26.0,5.0,"100 جم",100,"quinoa & vegetable salad"],["سلطة المارولا والخيار (بدون تتبيلة)","خضار",20,1.2,3.0,0.2,"100 جم",100,"romaine & cucumber salad (plain)"],["سلطة الكيل والتفاح","خضار",115,3.0,18.0,3.5,"100 جم",100,"kale & apple salad"],["سلطة الجرجير والرمان","خضار",95,2.5,14.0,3.5,"100 جم",100,"arugula & pomegranate salad"],["سلطة المنطقة (طماطم + بصل + بقدونس)","خضار",45,2.0,9.0,0.5,"100 جم",100,"shepherd salad (tomato, onion, parsley)"],["خضار سوتية مشكلة (بزيت زيتون)","خضار",90,2.5,9.0,5.0,"100 جم",100,"mixed sautéed vegetables (olive oil)"],["سبانخ سوتية بالثوم","خضار",65,3.5,5.0,3.5,"100 جم",100,"sautéed spinach with garlic"],["كوسا سوتية بالثوم والزيتون","خضار",75,2.0,6.0,4.5,"100 جم",100,"sautéed zucchini with garlic & olive oil"],["بروكلي سوتية بالثوم","خضار",70,4.0,7.0,3.5,"100 جم",100,"sautéed broccoli with garlic"],["فلفل ألوان سوتية","خضار",60,1.5,10.0,2.5,"100 جم",100,"sautéed coloured bell peppers"],["فطر سوتية بالثوم والبقدونس","خضار",70,3.5,5.0,4.0,"100 جم",100,"sautéed mushrooms with garlic & parsley"],["باذنجان سوتي بالطماطم","خضار",85,2.0,10.0,4.0,"100 جم",100,"sautéed eggplant with tomato"],["قرنبيط سوتي بالكركم","خضار",65,3.0,8.0,3.0,"100 جم",100,"sautéed cauliflower with turmeric"],["هليون سوتي بزيت الزيتون","خضار",60,3.5,5.0,3.0,"100 جم",100,"sautéed asparagus with olive oil"],["بامية سوتية بالطماطم","خضار",65,2.0,9.0,2.5,"100 جم",100,"sautéed okra with tomato"],["جزر سوتي بالزنجبيل","خضار",70,1.5,12.0,2.5,"100 جم",100,"sautéed carrots with ginger"],["خضار سوتية بالصلصة الصينية","خضار",80,3.0,10.0,3.0,"100 جم",100,"stir-fry vegetables with soy sauce"],["ذرة سوتية بالزبدة (بدون زبدة)","خضار",90,3.0,18.0,1.5,"100 جم",100,"sautéed corn (no butter)"],["كرنب سوتي بالثوم والزيتون","خضار",65,2.0,7.0,3.5,"100 جم",100,"sautéed cabbage with garlic & olive oil"],["فاصولياء خضراء سوتية","خضار",55,2.5,7.0,2.5,"100 جم",100,"sautéed green beans"],["بازلاء سوتية بالبصل","خضار",85,5.0,13.0,2.0,"100 جم",100,"sautéed green peas with onion"],["خضار سوتية مشكلة مع دجاج","خضار",165,18.0,9.0,6.0,"100 جم",100,"mixed sautéed veggies with chicken"],["خضار سوتية مشكلة مع جمبري","خضار",150,17.0,9.0,5.0,"100 جم",100,"mixed sautéed veggies with shrimp"],["محشي كوسا باللحمة","أطباق مصرية",120,6.0,13.0,5.0,"100 جم",100,"stuffed zucchini with meat"],["ورق عنب محشي (لحمة وأرز)","أطباق مصرية",130,5.0,16.0,4.5,"100 جم",100,"stuffed vine leaves (meat & rice)"],["بامية باللحمة","أطباق مصرية",120,9.0,10.0,5.5,"100 جم",100,"okra stew with meat"],["مسقعة باللحمة","أطباق مصرية",130,8.0,13.0,6.0,"100 جم",100,"moussaka with meat"],["مكرونة بشاميل","أطباق مصرية",155,8.0,17.0,6.5,"100 جم",100,"baked pasta bechamel"],["مشويات مشكلة مشوية","أطباق مصرية",210,24.0,0.0,12.0,"100 جم",100,"mixed grill platter"],["بانيه دجاج بالفرن (بدون قلي)","أطباق مصرية",175,22.0,12.0,4.5,"100 جم",100,"oven chicken schnitzel (no frying)"],["ناجتس دجاج بالفرن","أطباق مصرية",200,16.0,17.0,8.0,"100 جم",100,"baked chicken nuggets"],["برجر دجاج مشوي (بدون خبز)","أطباق مصرية",165,22.0,2.0,8.0,"100 جم",100,"grilled chicken burger patty (no bread)"],["برجر لحم مشوي (بدون خبز)","أطباق مصرية",240,23.0,1.0,15.0,"100 جم",100,"grilled beef burger patty (no bread)"],["كبة مشوية","أطباق مصرية",200,10.0,20.0,9.0,"100 جم",100,"baked kibbeh"],["شيش طاووق مشوي","أطباق مصرية",175,24.0,2.0,8.0,"100 جم",100,"shish tawook grilled"],["زبادي سادة كامل الدسم","ألبان",61,3.5,4.7,3.3,"100 جم",100,"plain full-fat yogurt"],["زبادي سادة خالي الدسم","ألبان",56,5.7,7.7,0.2,"100 جم",100,"plain fat-free yogurt"],["جبن كيري لايت (مثلثات)","ألبان",200,9.0,6.0,16.0,"100 جم",100,"light cream cheese triangles"],["لبنة خالية الدسم","ألبان",100,12.0,4.0,2.5,"100 جم",100,"fat-free labneh"],["جوافة","فاكهة",68,2.6,14.0,1.0,"100 جم",100,"guava"],["كرز","فاكهة",63,1.1,16.0,0.2,"100 جم",100,"cherries"],["نكتارين","فاكهة",44,1.1,10.6,0.3,"100 جم",100,"nectarine"],["برقوق (خوخ شوكي)","فاكهة",46,0.7,11.0,0.3,"100 جم",100,"plum"],["مشمش طازج","فاكهة",48,1.4,11.0,0.4,"100 جم",100,"fresh apricot"],["توت بلدي طازج","فاكهة",43,1.4,10.0,0.4,"100 جم",100,"fresh mulberries"],["ليتشي طازج","فاكهة",66,0.7,17.0,0.4,"100 جم",100,"fresh lychee"],["كاكي (برسيمون)","فاكهة",70,0.6,18.6,0.2,"100 جم",100,"persimmon"],["باشن فروت طازج","فاكهة",97,2.2,23.0,0.7,"100 جم",100,"fresh passion fruit"],["سفرجل","فاكهة",57,0.4,15.0,0.1,"100 جم",100,"quince"],["تين مجفف","فاكهة",249,3.3,63.0,1.0,"100 جم",100,"dried figs"],["بطيخ أصفر","فاكهة",31,0.5,7.6,0.2,"100 جم",100,"yellow watermelon"],["بقدونس طازج","خضار",36,3.0,6.3,0.8,"100 جم",100,"fresh parsley"],["كزبرة خضراء","خضار",23,2.1,3.7,0.5,"100 جم",100,"fresh coriander"],["نعناع طازج","خضار",44,3.3,8.0,0.7,"100 جم",100,"fresh mint"],["كرفس طازج","خضار",16,0.7,3.0,0.2,"100 جم",100,"fresh celery"],["ريحان طازج","خضار",23,3.2,2.7,0.6,"100 جم",100,"fresh basil"],["شبت طازج","خضار",33,3.5,7.0,1.0,"100 جم",100,"fresh dill"],["جرجير طازج","خضار",25,2.6,3.7,0.7,"100 جم",100,"fresh arugula"],["بامية مسلوقة","خضار",21,1.9,4.3,0.2,"100 جم",100,"boiled okra"],["فلفل حار أخضر","خضار",40,2.0,9.0,0.4,"100 جم",100,"hot green pepper"],["سلامي (شرائح)","بروتين",400,22.0,2.0,33.0,"100 جم",100,"salami slices"],["بسطرمة","بروتين",240,33.0,1.0,11.0,"100 جم",100,"pastirma (cured beef)"],["مرتديلا دجاج","بروتين",180,14.0,4.0,12.0,"100 جم",100,"chicken mortadella"],["لانشون دجاج","بروتين",160,14.0,5.0,9.0,"100 جم",100,"chicken luncheon meat"],["سمان مشوي (بدون جلد)","بروتين",168,25.0,0.0,7.0,"100 جم",100,"grilled quail (no skin)"],["جمبري مقلي","بروتين",240,20.0,12.0,13.0,"100 جم",100,"fried shrimp"],["سمك بلطي مقلي","بروتين",210,23.0,5.0,11.0,"100 جم",100,"fried tilapia"],["جبن رومي","ألبان",380,26.0,2.0,30.0,"100 جم",100,"romy cheese"],["بطاطس محمرة (فريز)","كارب",312,3.4,41.0,15.0,"100 جم",100,"french fries"],["شيبس بطاطس عادي (50غ)","حلويات",265,3.0,25.0,16.0,"100 جم",100,"regular potato chips (50g)"],["برجر لحم كامل (بالخبز)","حلويات",250,13.0,25.0,12.0,"100 جم",100,"full beef burger (with bun)"],["برجر دجاج كامل (بالخبز)","حلويات",215,14.0,26.0,7.0,"100 جم",100,"full chicken burger (with bun)"],["هوت دوج (بالخبز)","حلويات",290,9.5,22.0,17.0,"100 جم",100,"hot dog (with bun)"],["ساندويتش شاورما دجاج","حلويات",215,16.0,22.0,8.0,"100 جم",100,"chicken shawarma sandwich"],["ساندويتش شاورما لحم","حلويات",240,14.0,22.0,11.0,"100 جم",100,"beef shawarma sandwich"],["ساندويتش فلافل","حلويات",210,7.0,30.0,7.0,"100 جم",100,"falafel sandwich"],["بسبوسة (قطعة 60غ)","حلويات",220,3.0,32.0,9.0,"100 جم",100,"basbousa (60g piece)"],["كنافة بالجبن (100غ)","حلويات",320,6.0,38.0,16.0,"100 جم",100,"cheese kunafa (100g)"],["بقلاوة (قطعة 40غ)","حلويات",160,2.5,16.0,9.5,"100 جم",100,"baklava (40g piece)"],["أم علي (كوب 200غ)","حلويات",300,6.0,42.0,12.0,"100 جم",100,"om ali (200g cup)"],["قطايف بالقشطة (قطعة 50غ)","حلويات",155,3.0,18.0,8.0,"100 جم",100,"qatayef with cream (50g piece)"],["كيك إسفنجي (قطعة 50غ)","حلويات",181,3.0,35.0,4.0,"100 جم",100,"sponge cake (50g piece)"],["دونات سادة (قطعة 60غ)","حلويات",229,3.9,27.0,12.0,"100 جم",100,"plain donut (60g piece)"],["كوكيز شوكولاتة (قطعة 25غ)","حلويات",120,1.5,16.0,6.0,"100 جم",100,"chocolate cookie (25g piece)"],["آيس كريم فانيليا (100غ)","حلويات",207,3.5,24.0,11.0,"100 جم",100,"vanilla ice cream (100g)"],["آيس كريم شوكولاتة (100غ)","حلويات",216,3.8,26.0,11.5,"100 جم",100,"chocolate ice cream (100g)"],["شوكولاتة بالحليب (قطعة 25غ)","حلويات",134,1.9,14.8,7.5,"100 جم",100,"milk chocolate (25g piece)"],["مارشميلو (5 حبات 25غ)","حلويات",80,0.5,20.0,0.1,"100 جم",100,"marshmallows (5 pcs, 25g)"],["جيلي بدون سكر (كوب)","حلويات",10,1.0,0.5,0.0,"100 جم",100,"sugar-free gelatin (cup)"],["كستناء محمصة","مكسرات",245,3.0,53.0,2.0,"100 جم",100,"roasted chestnuts"],["جوز برازيلي","مكسرات",656,14.0,12.0,66.0,"100 جم",100,"brazil nuts"],["حواوشي باللحمة المفرومة","أطباق مصرية",290,12.0,28.0,15.0,"100 جم",100,"hawawshi (meat-stuffed baladi bread)"],["كبدة اسكندراني","أطباق مصرية",190,25.0,5.0,8.0,"100 جم",100,"kebda eskandarani (alexandrian liver)"],["سجق بلدي بالصلصة","أطباق مصرية",250,14.0,5.0,19.0,"100 جم",100,"egyptian beef sausage in tomato sauce"],["ممبار محشي مقلي","أطباق مصرية",320,12.0,12.0,25.0,"100 جم",100,"mombar (stuffed beef sausage, fried)"],["كوارع مسلوقة","أطباق مصرية",230,20.0,0.0,16.0,"100 جم",100,"boiled cow trotters (kaware3)"],["ملوخية بالأرانب","أطباق مصرية",95,11.0,6.0,3.5,"100 جم",100,"molokhia with rabbit"],["محشي كرنب","أطباق مصرية",130,4.0,18.0,5.0,"100 جم",100,"stuffed cabbage rolls"],["محشي باذنجان","أطباق مصرية",140,3.5,17.0,7.0,"100 جم",100,"stuffed eggplant"],["فتة لحم بالخل والثوم","أطباق مصرية",190,12.0,20.0,7.0,"100 جم",100,"fattah with meat (vinegar & garlic)"],["رقاق باللحمة المفرومة","أطباق مصرية",280,10.0,30.0,13.0,"100 جم",100,"roqaq with minced meat"],["شكشوكة بالبيض","أطباق مصرية",120,6.0,7.0,8.0,"100 جم",100,"shakshuka with eggs"],["بيض بالبسطرمة","أطباق مصرية",210,14.0,1.0,16.0,"100 جم",100,"eggs with basturma"],["بيض بالسجق","أطباق مصرية",230,13.0,2.0,19.0,"100 جم",100,"eggs with beef sausage"],["عجة بيض مصرية","أطباق مصرية",190,11.0,3.0,15.0,"100 جم",100,"egyptian eggah (omelette)"],["فاصوليا بيضاء باللحمة","أطباق مصرية",130,8.0,15.0,4.0,"100 جم",100,"white bean stew with meat"],["لوبيا بالصلصة","أطباق مصرية",110,6.0,16.0,2.5,"100 جم",100,"black-eyed peas in tomato sauce"],["قلقاس باللحمة","أطباق مصرية",105,6.0,12.0,4.0,"100 جم",100,"taro stew with meat (colcass)"],["كفتة داوود باشا","أطباق مصرية",210,14.0,8.0,13.0,"100 جم",100,"dawood pasha kofta in sauce"],["طاجن لحمة بالبصل","أطباق مصرية",170,16.0,5.0,9.0,"100 جم",100,"beef & onion tagine"],["حمام محشي بالأرز","أطباق مصرية",230,18.0,12.0,12.0,"100 جم",100,"stuffed pigeon with rice"],["كشك مصري مطبوخ","أطباق مصرية",120,5.0,16.0,4.0,"100 جم",100,"egyptian keshk (cooked)"],["بليلة باللبن","أطباق مصرية",110,4.0,18.0,2.5,"100 جم",100,"belila (wheat porridge with milk)"],["عاشوراء بالمكسرات","أطباق مصرية",140,3.0,26.0,3.0,"100 جم",100,"ashura pudding with nuts"],["شوربة لسان عصفور","أطباق مصرية",60,2.5,8.0,2.0,"100 جم",100,"orzo soup (lesan asfour)"],["فول مدمس بالزيت والليمون","أطباق مصرية",150,8.0,15.0,7.0,"100 جم",100,"foul medames with oil & lemon"],["سمك موسى مشوي","بروتين",100,19.0,0.0,2.5,"100 جم",100,"grilled sole (moses fish)"],["رنجة مدخنة","بروتين",205,20.0,0.0,14.0,"100 جم",100,"renga (smoked herring)"],["فسيخ","بروتين",180,22.0,0.0,10.0,"100 جم",100,"fesikh (fermented mullet)"],["سردين مملح","بروتين",220,24.0,0.0,13.0,"100 جم",100,"salted sardines"],["كاليماري مقلي","بروتين",175,18.0,8.0,7.0,"100 جم",100,"fried calamari"],["فطير مشلتت","كارب",360,7.0,45.0,17.0,"100 جم",100,"feteer meshaltet (layered pastry)"],["رقاق جاف","كارب",360,10.0,72.0,3.0,"100 جم",100,"dry roqaq bread sheets"],["بقسماط","كارب",400,10.0,72.0,8.0,"100 جم",100,"egyptian rusk (bo2smat)"],["قراقيش","كارب",430,8.0,65.0,15.0,"100 جم",100,"qaraqish (sesame cookies)"],["كعك سادة","كارب",410,8.0,60.0,15.0,"100 جم",100,"plain kaak (egyptian cookies)"],["جبنة رومي","ألبان",390,26.0,2.0,31.0,"100 جم",100,"roumy cheese (aged egyptian)"],["جبنة دمياطي","ألبان",290,18.0,2.0,23.0,"100 جم",100,"domiati cheese"],["جبنة مش (قديمة)","ألبان",330,22.0,2.0,26.0,"100 جم",100,"mesh cheese (fermented aged)"],["قشطة بلدي","ألبان",220,2.5,3.0,22.0,"100 جم",100,"baladi clotted cream (qishta)"],["زبادي بلدي كامل الدسم","ألبان",65,3.5,4.5,3.5,"100 جم",100,"whole-milk baladi yogurt"],["سمنة بلدي","مكسرات",895,0.0,0.0,99.5,"100 جم",100,"baladi ghee (clarified butter)"],["فول نابت","بروتين",88,7.0,14.0,0.5,"100 جم",100,"germinated fava beans (foul nabet)"],["ترمس مسلوق","بروتين",119,16.0,10.0,2.9,"100 جم",100,"boiled lupini beans (termos)"],["فول صحيح مسلوق","بروتين",110,8.0,19.0,0.5,"100 جم",100,"boiled whole fava beans"],["لب سوري محمص مملح","مكسرات",570,21.0,19.0,50.0,"100 جم",100,"roasted salted sunflower seeds (leb)"],["لب أبيض (بذور قرع محمصة)","مكسرات",560,30.0,10.0,49.0,"100 جم",100,"roasted pumpkin seeds (leb abyad)"],["دقة","مكسرات",480,16.0,30.0,32.0,"100 جم",100,"dukkah (nut & spice mix)"],["بابا غنوج","مكسرات",120,2.5,9.0,9.0,"100 جم",100,"baba ghanoush (eggplant dip)"],["سلطة زبادي بالخيار","مكسرات",45,3.0,4.0,2.0,"100 جم",100,"cucumber yogurt salad"],["طرشي (مخلل مشكل)","مكسرات",25,1.0,5.0,0.3,"100 جم",100,"torshi (mixed pickles)"],["رز بلبن","حلويات",115,3.0,19.0,3.0,"100 جم",100,"rice pudding (roz bel laban)"],["مهلبية","حلويات",105,2.5,17.0,3.0,"100 جم",100,"muhallabia (milk pudding)"],["جلاش بالمكسرات","حلويات",380,7.0,42.0,21.0,"100 جم",100,"goulash with nuts (sweet pastry)"],["مشبك","حلويات",370,4.0,55.0,15.0,"100 جم",100,"meshabek (syrup fritters)"],["زلابية (لقمة القاضي)","حلويات",360,4.0,50.0,16.0,"100 جم",100,"zalabia (luqmat el qadi)"],["بلح الشام","حلويات",330,4.0,45.0,14.0,"100 جم",100,"balah el sham (syrup churros)"],["سوابع زينب","حلويات",380,5.0,55.0,16.0,"100 جم",100,"sawabe3 zeinab (semolina fingers)"],["كحك العيد","حلويات",480,7.0,60.0,24.0,"100 جم",100,"kahk el eid (butter cookies)"],["غريبة","حلويات",500,6.0,55.0,28.0,"100 جم",100,"ghorayeba (ghee shortbread)"],["بيتي فور","حلويات",490,6.0,62.0,25.0,"100 جم",100,"petit four"],["تين شوكي","فاكهة",41,1.0,10.0,0.5,"100 جم",100,"prickly pear (teen shoki)"],["بلح رطب","فاكهة",140,1.2,37.0,0.2,"100 جم",100,"fresh dates (balah ratb)"]];
+(function(){ const have = new Set(FOODS.map(f => f[0])); OG_FOODS.forEach(f => { if (!have.has(f[0])) { FOODS.push(f); have.add(f[0]); } }); })();
+
+/* exercise demo links ported from the coach's Olympic Gym app */
+const EX_YT = {"بنش برس بار":"https://www.youtube.com/watch?v=ejI1Nlsul9k","بنش برس دامبل":"https://www.youtube.com/watch?v=O7ECGhZj_Hc","بنش مايل بار":"https://www.youtube.com/watch?v=7UB2HQg5FNY","بنش مايل دامبل":"https://www.youtube.com/watch?v=6tW4LUaOxlE","بنش نازل":"https://www.youtube.com/watch?v=Kxt_5D2Rpgg","تفتيح دامبل":"https://www.youtube.com/watch?v=UKwkChzThig","تفتيح كابل":"https://www.youtube.com/watch?v=KFl3Re5UbPo","ضغط صدر أرضي":"https://www.youtube.com/watch?v=Z9psWZT0WuQ","ديبس صدر":"https://www.youtube.com/watch?v=cz6IAayKzNA","بيك ديك":"https://www.youtube.com/watch?v=eGjt4lk6g34","سحب أمامي واسع":"https://www.youtube.com/watch?v=JGeRYIZdojU","سحب خلفي":"https://www.youtube.com/watch?v=N12Nb5iBBh4","سحب أرضي":"https://www.youtube.com/watch?v=lJoozxC0Rns","بارفكس":"https://www.youtube.com/watch?v=Z7GdTkOEe5Y","سحب مساعد":"https://www.youtube.com/watch?v=YrX1aBsRvv4","تي بار":"https://www.youtube.com/watch?v=yPis7nlbqdY","تجديف دامبل":"https://www.youtube.com/watch?v=ZRSGpBUVcNw","ديدليفت":"https://www.youtube.com/watch?v=GxsLrTzyGUU","رفعة رومانية":"https://www.youtube.com/watch?v=xgusDooVfKU","هيبر إكستنشن":"https://www.youtube.com/watch?v=YGUOyLf6BUg","سكوات بار":"https://www.youtube.com/watch?v=rrJIyZGlK8c","سكوات أمامي":"https://www.youtube.com/watch?v=Q1Ypb8ZNzI4","ليج برس":"https://www.youtube.com/watch?v=qCR9bN3G1t4","هاك سكوات":"https://www.youtube.com/watch?v=eVexZxVN6kc","لانجز":"https://www.youtube.com/watch?v=BvnVtpQkrHE","ليج إكستنشن":"https://www.youtube.com/watch?v=qYxo9ZFvHQE","ليج كيرل":"https://www.youtube.com/watch?v=jxctD6fL_FQ","رفعة سمانة واقف":"https://www.youtube.com/watch?v=nnPGrBLNlaw","سمانة جالس":"https://www.youtube.com/watch?v=3ZRe_QpvRPg","سكوات بلغاري":"https://www.youtube.com/watch?v=vgn7bSXkgkA","هيب ثراست":"https://www.youtube.com/watch?v=5S8SApGU_Lk","كتف بار أمامي":"https://www.youtube.com/watch?v=ZXpdJOLNoWw","كتف دامبل":"https://www.youtube.com/watch?v=lcaWpewC3Wg","رفرفة جانبي":"https://www.youtube.com/watch?v=XPPfnSEATJA","رفرفة أمامي":"https://www.youtube.com/watch?v=zkP0MsTcIVU","رفرفة عالي كابل":"https://www.youtube.com/watch?v=oNOXhdxXolE","شراغ دامبل":"https://www.youtube.com/watch?v=SX1FE0URdv8","أوبرايت":"https://www.youtube.com/watch?v=um3VVzqunPU","بايسبس بار":"https://www.youtube.com/watch?v=dDI8ClxRS04","بايسبس دامبل":"https://www.youtube.com/watch?v=6DeLZ6cbgWQ","هامر كيرل":"https://www.youtube.com/watch?v=OPqe0kCxmR8","بايسبس مطرقة كابل":"https://www.youtube.com/watch?v=rfRdD5PKrko","تركيز باي":"https://www.youtube.com/watch?v=VMbDQ8PZazY","بريتشر":"https://www.youtube.com/watch?v=P33oQtDURjs","تراي كابل":"https://www.youtube.com/watch?v=PqrWgK5gduo","تراي فرنسي":"https://www.youtube.com/watch?v=QNMZAsTpiac","تراي دامبل خلف الرأس":"https://www.youtube.com/watch?v=Mdm-OiHEy8Q","ديبس تراي":"https://www.youtube.com/watch?v=larQGD02ndE","كيك باك":"https://www.youtube.com/watch?v=m_UlDFNX4mk","وود شوب":"https://www.youtube.com/watch?v=mvvu8imyMFs","بلانك":"https://www.youtube.com/watch?v=pvIjsG5Svck","بلانك جانبي":"https://www.youtube.com/watch?v=Oe9Tp9SvTCE","كرانش":"https://www.youtube.com/watch?v=xm91wOZq_4E","رفع أرجل معلق":"https://www.youtube.com/watch?v=_jLskVdzS4o","رفع أرجل أرضي":"https://www.youtube.com/watch?v=Wp4BlxcFTkE","كابل كرنش":"https://www.youtube.com/watch?v=ToJeyhydUxU","رول أوت":"https://www.youtube.com/watch?v=3C1TRMJveXo","ماونتن كلايمر":"https://www.youtube.com/watch?v=ruQ4ZwncXBg","جري":"https://www.youtube.com/watch?v=xm91wOZq_4E","دراجة ثابتة":"https://www.youtube.com/watch?v=NwwDBARCGgo","تريد ميل":"https://www.youtube.com/watch?v=xm91wOZq_4E","نط حبل":"https://www.youtube.com/watch?v=Nssl3QZL6L8","إليبتيكال":"https://www.youtube.com/watch?v=3pCdU1XkNm8","بيربي":"https://www.youtube.com/watch?v=Qe9aeEfgQTM","تجديف جهاز":"https://www.youtube.com/watch?v=6_eLpWiNijE","سكوات وزن الجسم":"https://www.youtube.com/watch?v=l83R5PblSMA","ضغط كتف وزن الجسم":"https://www.youtube.com/watch?v=hiIUR8HMDKY"};
+
+/* ============ 2. CORE ============ */
+/* demo videos ported from the Olympic Gym app */
+if (typeof EX_YT !== 'undefined') EXERCISES.forEach(e => { if (EX_YT[e[0]]) e[5] = EX_YT[e[0]]; });
+const KEY = 'coachpro.v1';
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const uid = p => p + Math.random().toString(36).slice(2, 9);
+const clamp = (n, a, b) => Math.min(b, Math.max(a, n));
+const num = v => { const n = parseFloat(String(v).replace(/[^\d.\-]/g, '')); return isFinite(n) ? n : 0; };
+const r1 = n => Math.round(n * 10) / 10;
+
+/* ---- dates ---- */
+const iso = d => { const x = new Date(d); return `${x.getFullYear()}-${String(x.getMonth() + 1).padStart(2, '0')}-${String(x.getDate()).padStart(2, '0')}`; };
+const today = () => iso(new Date());
+const dayDiff = (a, b) => Math.round((new Date(b + 'T00:00') - new Date(a + 'T00:00')) / 86400000);
+const AR_MONTHS = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
+const AR_DAYS = ['الأحد', 'الاتنين', 'التلاتاء', 'الأربع', 'الخميس', 'الجمعة', 'السبت'];
+function fmtDate(s) {
+  if (!s) return '—';
+  const d = new Date(s + 'T00:00');
+  if (isNaN(d)) return s;
+  return `${d.getDate()} ${AR_MONTHS[d.getMonth()]}`;
+}
+function relDate(s) {
+  if (!s) return 'لسه';
+  const n = dayDiff(s, today());
+  if (n === 0) return 'النهاردة';
+  if (n === 1) return 'امبارح';
+  if (n === 2) return 'قبل يومين';
+  if (n < 7) return `قبل ${n} أيام`;
+  if (n < 30) return `قبل ${Math.round(n / 7)} أسابيع`;
+  return fmtDate(s);
+}
+function shortDate(s) { const d = new Date(s + 'T00:00'); return isNaN(d) ? '' : `${d.getDate()}/${d.getMonth() + 1}`; }
+const todayLong = () => { const d = new Date(); return `${AR_DAYS[d.getDay()]} ${d.getDate()} ${AR_MONTHS[d.getMonth()]}`; };
+
+/* ---- store ---- */
+const blank = () => ({ v: 2, coach: { name: 'لؤي', phone: '', theme: 'dark' }, clients: [], foods: [], created: Date.now() });
+let db = blank();
+function load() {
+  try {
+    const raw = localStorage.getItem(KEY);
+    if (!raw) return false;
+    const o = JSON.parse(raw);
+    if (!o || !Array.isArray(o.clients)) return false;
+    db = Object.assign(blank(), o);
+    db.coach = Object.assign({ name: 'لؤي', phone: '', theme: 'dark' }, o.coach || {});
+    db.clients.forEach(normClient);
+    return true;
+  } catch (e) { console.warn('load failed', e); return false; }
+}
+let saveTimer = null;
+function save() {
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(() => {
+    try { localStorage.setItem(KEY, JSON.stringify(db)); }
+    catch (e) { toast('مساحة التخزين امتلت — اعمل نسخة احتياطية'); }
+  }, 120);
+}
+function normClient(c) {
+  c.id = c.id || uid('c');
+  c.measurements = c.measurements || [];
+  c.checkins = c.checkins || [];
+  c.chat = c.chat || [];
+  c.notes = c.notes || [];
+  c.log = c.log || [];
+  c.sub = Object.assign({ sessions: 0, used: 0, amount: 0, paid: 0, nextDue: '' }, c.sub || {});
+  c.plan = Object.assign({ cal: 0, protein: 0, carbs: 0, fat: 0, water: 0, note: '' }, c.plan || {});
+  c.stats = Object.assign({ age: 0, height: 0, sex: 'm', activity: 1.375 }, c.stats || {});
+  c.program = c.program && Array.isArray(c.program.days) ? c.program : { days: [] };
+  c.active = c.active !== false;
+  return c;
+}
+const getClient = id => db.clients.find(c => c.id === id);
+function touch(c) { c.updated = Date.now(); save(); }
+
+/* ---- theme ---- */
+function applyTheme() {
+  const t = db.coach.theme || 'dark';
+  const dark = t === 'dark' || (t === 'auto' && matchMedia('(prefers-color-scheme: dark)').matches);
+  document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+  const m = $('meta[name=theme-color]'); if (m) m.setAttribute('content', dark ? '#080c18' : '#4f46e5');
+}
+
+/* ---- ui bits ---- */
+let toastTimer;
+function toast(msg) {
+  const el = $('#toast'); el.textContent = msg; el.classList.add('on');
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => el.classList.remove('on'), 2200);
+}
+function closeSheet() {
+  const bg = $('.sheet-bg'), sh = $('.sheet');
+  if (bg) { bg.classList.remove('on'); setTimeout(() => bg.remove(), 200); }
+  if (sh) { sh.classList.remove('on'); setTimeout(() => sh.remove(), 240); }
+}
+function sheet(title, bodyHTML, onMount) {
+  closeSheet();
+  const root = $('#sheet-root');
+  root.innerHTML = `<div class="sheet-bg" data-act="closesheet"></div>
+    <div class="sheet"><div class="grab"></div><h3>${title}</h3><div id="sheet-body">${bodyHTML}</div></div>`;
+  requestAnimationFrame(() => { $('.sheet-bg').classList.add('on'); $('.sheet').classList.add('on'); });
+  if (onMount) onMount($('#sheet-body'));
+}
+function copyText(txt) {
+  if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(txt).catch(() => fallbackCopy(txt));
+  return Promise.resolve(fallbackCopy(txt));
+}
+function fallbackCopy(txt) {
+  const ta = document.createElement('textarea'); ta.value = txt; ta.style.position = 'fixed'; ta.style.opacity = '0';
+  document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); } catch (e) { } ta.remove();
+}
+function download(name, text, type = 'application/json') {
+  const blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name;
+  document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1500);
+}
+function waLink(phone, text) {
+  let p = String(phone || '').replace(/[^\d+]/g, '').replace(/^\+/, '');
+  if (p.startsWith('00')) p = p.slice(2);
+  if (p.startsWith('0')) p = '20' + p.slice(1);
+  return `https://wa.me/${p}?text=${encodeURIComponent(text)}`;
+}
+const AV_COLORS = ['#16a34a', '#0e7490', '#c2410c', '#a16207', '#15803d', '#0f766e', '#b45309', '#4d7c0f'];
+function avatar(c) {
+  const i = (c.name || '?').split('').reduce((a, ch) => a + ch.charCodeAt(0), 0) % AV_COLORS.length;
+  const ini = (c.name || '؟').trim().split(/\s+/).slice(0, 2).map(w => w[0]).join('');
+  return `<div class="av" style="background:${c.color || AV_COLORS[i]}">${esc(ini)}</div>`;
+}
+
+/* ---- metrics ---- */
+const MEALS = { full: ['التزم', 'g'], part: ['جزئي', 'w'], no: ['خرج', 'b'] };
+function adherence(c, days = 7) {
+  const cs = c.checkins.filter(k => dayDiff(k.date, today()) < days && dayDiff(k.date, today()) >= 0);
+  if (!cs.length) return null;
+  const score = cs.reduce((a, k) => a + (k.meals === 'full' ? 1 : k.meals === 'part' ? .5 : 0), 0);
+  return Math.round((score / cs.length) * 100);
+}
+function weightSeries(c) {
+  return c.measurements.filter(m => num(m.weight) > 0).slice().sort((a, b) => a.date < b.date ? -1 : 1)
+    .map(m => ({ d: m.date, v: num(m.weight) }));
+}
+function lastWeight(c) { const s = weightSeries(c); return s.length ? s[s.length - 1].v : 0; }
+function weightDelta(c) { const s = weightSeries(c); return s.length > 1 ? r1(s[s.length - 1].v - s[0].v) : 0; }
+function hasCheckin(c, date = today()) { return c.checkins.some(k => k.date === date); }
+function subLeft(c) { return Math.max(0, (c.sub.sessions || 0) - (c.sub.used || 0)); }
+function macroOf(items) {
+  const t = { kcal: 0, p: 0, c: 0, f: 0 };
+  (items || []).forEach(it => {
+    const f = FOODS[it.i]; if (!f) return;
+    const k = num(it.g) / 100;
+    t.kcal += f[2] * k; t.p += f[3] * k; t.c += f[4] * k; t.f += f[5] * k;
+  });
+  return { kcal: Math.round(t.kcal), p: Math.round(t.p), c: Math.round(t.c), f: Math.round(t.f) };
+}
+function foodItems(date, c) { return (c.log || []).filter(l => l.date === date); }
+
+/* ---- icons ---- */
+const IC = {
+  home: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 21v-6h5v6"/></svg>',
+  users: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><path d="M17 5.2a3 3 0 0 1 0 5.6"/><path d="M18 14.4c2.2.6 3.5 2.3 3.5 4.6"/></svg>',
+  check: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11.5l2.2 2.2L15.5 9"/><rect x="3.5" y="4" width="17" height="17" rx="4"/><path d="M8 2.5v3M16 2.5v3"/></svg>',
+  gear: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 14.6a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-2.9 1.2 2 2 0 1 1-4 0 1.7 1.7 0 0 0-2.9-1.2l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0-1.2-2.9 2 2 0 1 1 0-4 1.7 1.7 0 0 0 1.2-2.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 2.9-1.2 2 2 0 1 1 4 0 1.7 1.7 0 0 0 2.9 1.2l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0 1.2 2.9 2 2 0 1 1 0 4 1.7 1.7 0 0 0-1.5 1z"/></svg>',
+  plus: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>',
+  back: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>',
+  chat: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-8 8H8l-5 3 1.4-4.6A8 8 0 1 1 21 12z"/></svg>',
+  dumbbell: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6M7 7v10M17 7v10M20 9v6M7 12h10"/></svg>',
+  chart: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5"/><path d="M4 19h16"/><path d="M8 15l3.5-4 3 2.5L20 7"/></svg>',
+  apple: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8c-1-2-3-3-5-2.5C5 6.5 4 9 4.5 12c.6 3.5 3 7 5.5 7 1 0 1.4-.5 2-.5s1 .5 2 .5c2.5 0 4.9-3.5 5.5-7C20 9 19 6.5 17 5.5 15 5 13 6 12 8z"/><path d="M12 8V4"/></svg>',
+  search: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>',
+  wa: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.5 15.2L2 22l4.9-1.4A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.2 1.2-1.7 1.2-.5.1-1 .1-1.7-.1-.4-.1-1-.3-1.7-.6-3-1.3-4.9-4.3-5-4.5-.2-.2-1.2-1.6-1.2-3 0-1.4.7-2.1 1-2.4.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .6l-.4.5c-.1.2-.3.3-.1.6.2.3.7 1.2 1.6 2 1.1 1 2 1.3 2.3 1.4.2.1.4.1.6-.1.2-.2.7-.8.9-1.1.2-.3.4-.2.6-.1l2 .9c.2.1.4.2.4.3.1.2.1.8-.1 1.4z"/></svg>',
+  trash: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg>',
+  copy: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2.5"/><path d="M15 5.5A2.5 2.5 0 0 0 12.5 3h-7A2.5 2.5 0 0 0 3 5.5v7A2.5 2.5 0 0 0 5.5 15"/></svg>',
+  share: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M8 7l4-4 4 4"/><path d="M5 14v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"/></svg>',
+  down: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M8 11l4 4 4-4"/><path d="M5 19h14"/></svg>',
+  up: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3"/><path d="M8 7l4-4 4 4"/><path d="M5 19h14"/></svg>'
+};
+
+/* ---- router ---- */
+const state = { tab: 'overview', q: '', filter: 'all', foodCat: 'الكل', foodQ: '', exQ: '', exMuscle: 'الكل', dayIdx: 0 };
+function parseRoute() {
+  const h = location.hash.replace(/^#/, '');
+  if (h.startsWith('/c=')) return { name: 'client-mode', payload: h.slice(3) };
+  const p = h.split('/').filter(Boolean);
+  if (!p.length) return { name: 'home' };
+  if (p[0] === 'clients') return { name: 'clients' };
+  if (p[0] === 'follow') return { name: 'follow' };
+  if (p[0] === 'settings') return { name: 'settings' };
+  if (p[0] === 'client') return { name: 'client', id: p[1], tab: p[2] || 'overview' };
+  return { name: 'home' };
+}
+function go(hash) { location.hash = hash; }
+
+/* ---- smart engine (deterministic, no external calls) ---- */
+const GOAL_ADJ = { 'تنشيف': -0.18, 'تحسين قوام': -0.10, 'لياقة': 0, 'قوة': 0.08, 'تضخيم': 0.12, 'تأهيل': 0 };
+const ACTIVITY = [[1.2, 'قاعد معظم اليوم'], [1.375, 'تمرين 1-3 أيام'], [1.55, 'تمرين 3-5 أيام'], [1.725, 'تمرين 6-7 أيام'], [1.9, 'شغل بدني + تمرين']];
+function autoTargets(c) {
+  const w = lastWeight(c);
+  const { age, height, sex, activity } = c.stats || {};
+  if (!w || !age || !height) return null;
+  const bmr = 10 * w + 6.25 * height - 5 * age + (sex === 'f' ? -161 : 5);
+  const tdee = bmr * (activity || 1.375);
+  const cal = Math.round(tdee * (1 + (GOAL_ADJ[c.goal] || 0)) / 10) * 10;
+  const protein = Math.round(w * (c.goal === 'تنشيف' ? 2.2 : c.goal === 'تضخيم' ? 1.8 : 2.0));
+  const fat = Math.round(w * 0.8);
+  const carbs = Math.max(0, Math.round((cal - protein * 4 - fat * 9) / 4));
+  const water = Math.round(w * 0.035 * 10) / 10;
+  return { cal, protein, carbs, fat, water, bmr: Math.round(bmr), tdee: Math.round(tdee) };
+}
+function insights(c) {
+  const out = [];
+  const s = weightSeries(c);
+  const a7 = adherence(c, 7);
+  const last = lastCheckin(c);
+  const since = last ? dayDiff(last, today()) : 999;
+  if (s.length >= 2) {
+    const weeks = Math.max(1, dayDiff(s[0].d, s[s.length - 1].d) / 7);
+    const rate = (s[s.length - 1].v - s[0].v) / weeks;
+    const per = Math.abs(rate).toFixed(2);
+    if (c.goal === 'تنشيف') {
+      out.push(rate < -0.15 && rate > -1.1
+        ? { tone: 'ok', text: `نازل ${per} كجم/أسبوع — إيقاع تنشيف كويس` }
+        : rate <= -1.1 ? { tone: 'warn', text: `نازل ${per} كجم/أسبوع — سريع، راجع السعرات` }
+        : { tone: 'warn', text: `الوزن ثابت تقريبًا (${per} كجم/أسبوع) — قلل 200 كالوري أو زود الكارديو` });
+    } else if (c.goal === 'تضخيم') {
+      out.push(rate > 0.1 && rate < 0.6
+        ? { tone: 'ok', text: `زايد ${per} كجم/أسبوع — إيقاع تضخيم نضيف` }
+        : rate >= 0.6 ? { tone: 'warn', text: `زايد ${per} كجم/أسبوع — سريع، هتزود دهون` }
+        : { tone: 'warn', text: `الوزن واقف (${per} كجم/أسبوع) — زود 250 كالوري` });
+    } else if (Math.abs(rate) > 0.15) {
+      out.push({ tone: 'ok', text: `تغيّر ${per} كجم/أسبوع` });
+    }
+  }
+  if (a7 !== null) {
+    if (a7 < 60) out.push({ tone: 'bad', text: `التزام الأكل ${a7}% آخر أسبوع — محتاج مكالمة` });
+    else if (a7 >= 85) out.push({ tone: 'ok', text: `التزام ${a7}% آخر أسبوع — ممتاز` });
+  }
+  if (since >= 3 && since < 999) out.push({ tone: 'warn', text: `آخر متابعة قبل ${since} أيام` });
+  if (since >= 999) out.push({ tone: 'warn', text: 'لسه مفيش أي متابعة مسجلة' });
+  const p = c.plan, sug = autoTargets(c);
+  if (p.cal && sug && Math.abs(p.cal - sug.cal) > 350) out.push({ tone: 'warn', text: `سعرات الخطة (${p.cal}) بعيدة عن المحسوب (${sug.cal})` });
+  if (c.sub.sessions && subLeft(c) <= 1) out.push({ tone: 'warn', text: `فاضل ${subLeft(c)} حصة في الاشتراك` });
+  return out;
+}
+
+/* ============ 3. VIEWS ============ */
+function render() {
+  const r = parseRoute();
+  if (r.name === 'client-mode') { renderClientMode(r.payload); return; }
+  const app = $('#app');
+  app.classList.remove('cmode');
+  const views = { home: viewHome, clients: viewClients, follow: viewFollow, settings: viewSettings, client: viewClient };
+  const v = views[r.name] || viewHome;
+  $('#view').innerHTML = v(r);
+  $('#tabbar').innerHTML = tabbar(r);
+  window.scrollTo(0, 0);
+}
+function tabbar(r) {
+  const cur = r.name === 'client' ? 'clients' : r.name;
+  const items = [
+    ['home', 'الرئيسية', IC.home, '#/home'],
+    ['clients', 'العملاء', IC.users, '#/clients'],
+    ['follow', 'المتابعة', IC.check, '#/follow'],
+    ['settings', 'الإعدادات', IC.gear, '#/settings']
+  ];
+  return `<div class="in">${items.map(([k, l, ic, h]) => `<button class="tab ${cur === k ? 'on' : ''}" data-act="go" data-h="${h}"><span class="bg">${ic}</span>${l}</button>`).join('')}</div>`;
+}
+
+/* ---------------- HOME ---------------- */
+function viewHome() {
+  const active = db.clients.filter(c => c.active);
+  const pending = active.filter(c => !hasCheckin(c));
+  const week = active.filter(c => c.checkins.some(k => dayDiff(k.date, today()) <= 7));
+  const lowSub = active.filter(c => c.sub.sessions > 0 && subLeft(c) <= 2);
+  const noProg = active.filter(c => !c.program.days.length);
+  const feed = [];
+  db.clients.forEach(c => {
+    c.checkins.slice(-3).forEach(k => feed.push({ t: 'check', d: k.date, c, k }));
+    c.measurements.slice(-2).forEach(m => feed.push({ t: 'meas', d: m.date, c, m }));
+  });
+  feed.sort((a, b) => a.d < b.d ? 1 : -1);
+
+  if (!db.clients.length) return emptyHome();
+
+  return `
+  <div class="hero">
+    <div class="brand">Coach Loai Hassan</div>
+    <div class="hi">أهلاً كوتش</div>
+    <div class="nm">${esc(db.coach.name)}</div>
+    <div class="dt">${todayLong()}</div>
+    <div class="row">
+      <div class="pill">${IC.users}<b>${active.length}</b> عميل نشط</div>
+      <div class="pill">${IC.check}<b>${pending.length}</b> متابعة مستنية</div>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="kpis">
+      <div class="kpi"><div class="ic i1">${IC.chart}</div><div class="lbl">التزام الأسبوع</div><div class="val">${weekPct(active)}%</div><div class="sub">${week.length} عميل متابع</div></div>
+      <div class="kpi"><div class="ic i2">${IC.dumbbell}</div><div class="lbl">برامج جاهزة</div><div class="val">${active.filter(c => c.program.days.length).length}</div><div class="sub">${noProg.length ? noProg.length + ' محتاج برنامج' : 'كل العملاء عندهم برنامج'}</div></div>
+      <div class="kpi"><div class="ic i3">${IC.check}</div><div class="lbl">متابعات النهاردة</div><div class="val"><span dir="ltr">${active.length - pending.length} / ${active.length}</span></div><div class="sub">${pending.length ? 'ناقص ' + pending.length : 'خلصت كل حاجة'}</div></div>
+      <div class="kpi"><div class="ic i4">${IC.users}</div><div class="lbl">اشتراكات قربت</div><div class="val">${lowSub.length}</div><div class="sub">${lowSub.length ? 'محتاج تجديد' : 'كله تمام'}</div></div>
+    </div>
+
+    <div class="sec"><h2>متابعة النهاردة</h2><div class="sp"></div>${pending.length ? `<button class="link" data-act="go" data-h="#/follow">الكل</button>` : ''}</div>
+    ${pending.length ? `<div class="list">${pending.slice(0, 4).map(c => `
+      <div class="crow" data-act="openclient" data-id="${c.id}">
+        ${avatar(c)}
+        <div class="mid"><div class="nm">${esc(c.name)}</div><div class="mt">${esc(c.goal || 'بدون هدف')} · آخر متابعة ${relDate(lastCheckin(c))}</div></div>
+        <button class="btn sm soft" data-act="checkin" data-id="${c.id}">متابعة</button>
+      </div>`).join('')}</div>`
+      : `<div class="card" style="text-align:center;padding:22px"><div style="width:54px;height:54px;margin:0 auto;border-radius:18px;background:var(--ok-soft);color:var(--ok);display:grid;place-items:center">${IC.check}</div><div class="b" style="margin-top:6px">كل متابعات النهاردة خلصت</div><div class="small muted">تمام كده</div></div>`}
+
+    ${lowSub.length ? `<div class="sec"><h2>اشتراكات محتاجة تجديد</h2></div>
+      <div class="list">${lowSub.map(c => `<div class="crow" data-act="openclient" data-id="${c.id}">${avatar(c)}
+        <div class="mid"><div class="nm">${esc(c.name)}</div><div class="mt">فاضل ${subLeft(c)} حصة من ${c.sub.sessions}</div></div>
+        <span class="chip w">${subLeft(c)} حصة</span></div>`).join('')}</div>` : ''}
+
+    ${noProg.length ? `<div class="sec"><h2>محتاجين برنامج</h2></div>
+      <div class="list">${noProg.slice(0, 4).map(c => `<div class="crow" data-act="openclient" data-id="${c.id}" data-tab="program">${avatar(c)}
+        <div class="mid"><div class="nm">${esc(c.name)}</div><div class="mt">لسه مفيش برنامج تمرين</div></div>
+        <span class="chip">ابنيله برنامج</span></div>`).join('')}</div>` : ''}
+
+    <div class="sec"><h2>آخر النشاط</h2></div>
+    <div class="card" style="padding:6px 16px">
+      ${feed.length ? feed.slice(0, 6).map(f => `<div class="ex">
+        <div style="width:32px;height:32px;border-radius:10px;display:grid;place-items:center;background:var(--card2);color:var(--muted)">${f.t === 'check' ? IC.check : IC.chart}</div>
+        <div class="nm">${esc(f.c.name)} <span class="muted" style="font-weight:600">· ${f.t === 'check' ? (MEALS[f.k.meals] || ['متابعة'])[0] : 'قياس ' + f.m.weight + ' كجم'}</span></div>
+        <div class="st">${relDate(f.d)}</div>
+      </div>`).join('') : `<div class="empty" style="padding:22px">لسه مفيش نشاط</div>`}
+    </div>
+  </div>`;
+}
+function weekPct(active) {
+  const vals = active.map(c => adherence(c, 7)).filter(v => v !== null);
+  if (!vals.length) return 0;
+  return Math.round(vals.reduce((a, b) => a + b, 0) / vals.length);
+}
+function lastCheckin(c) { const s = c.checkins.map(k => k.date).sort(); return s.length ? s[s.length - 1] : ''; }
+
+function emptyHome() {
+  return `<div class="hero"><div class="brand">Coach Loai Hassan</div><div class="hi">أهلاً كوتش</div><div class="nm">${esc(db.coach.name)}</div><div class="dt">${todayLong()}</div></div>
+  <div class="wrap"><div class="card" style="text-align:center;padding:26px 18px">
+    <div style="width:64px;height:64px;margin:0 auto;border-radius:20px;background:var(--brand-soft);color:var(--brand);display:grid;place-items:center">${IC.dumbbell}</div>
+    <h3 style="margin:10px 0 6px">ابدأ ببناء قاعدة عملائك</h3>
+    <p class="muted small" style="margin:0 0 18px">ضيف أول عميل، ابني له برنامج تمرين وأكل، وتابع وزنه والتزامه يوم بيوم.</p>
+    <button class="btn full" data-act="addclient">${IC.plus} ضيف عميل</button>
+    <div class="hr"></div>
+    <button class="btn ghost full" data-act="demo">جرّب ببيانات تجريبية</button>
+  </div></div>`;
+}
+
+/* ---------------- CLIENTS ---------------- */
+function viewClients() {
+  let list = db.clients.slice();
+  if (state.filter === 'active') list = list.filter(c => c.active);
+  if (state.filter === 'paused') list = list.filter(c => !c.active);
+  if (state.filter === 'due') list = list.filter(c => c.active && !hasCheckin(c));
+  const q = state.q.trim().toLowerCase();
+  if (q) list = list.filter(c => (c.name || '').toLowerCase().includes(q) || (c.phone || '').includes(q) || (c.goal || '').toLowerCase().includes(q));
+  list.sort((a, b) => (b.active - a.active) || ((b.updated || 0) - (a.updated || 0)));
+
+  return `<div class="top"><h1>العملاء</h1><div class="sp"></div>
+    <button class="icon-btn" data-act="addclient">${IC.plus}</button></div>
+  <div class="wrap">
+    <div class="search">${IC.search}<input placeholder="ابحث بالاسم أو الموبايل…" value="${esc(state.q)}" data-input="q"></div>
+    <div class="tabs" style="margin-top:12px">
+      ${[['all', 'الكل'], ['active', 'نشط'], ['paused', 'موقوف'], ['due', 'مستني متابعة']].map(([k, l]) =>
+    `<button class="${state.filter === k ? 'on' : ''}" data-act="filter" data-f="${k}">${l}</button>`).join('')}
+    </div>
+    <div class="list" style="margin-top:12px">
+      ${list.length ? list.map(c => {
+      const a = adherence(c, 7), d = weightDelta(c);
+      return `<div class="crow" data-act="openclient" data-id="${c.id}">
+        ${avatar(c)}
+        <div class="mid">
+          <div class="nm">${esc(c.name)} ${c.active ? '' : '<span class="chip n">موقوف</span>'} ${hasCheckin(c) ? '<span class="chip g">متابع النهاردة</span>' : ''}</div>
+          <div class="mt">${esc(c.goal || 'بدون هدف')} · ${c.program.days.length} يوم تمرين · ${a === null ? 'مفيش متابعة' : 'التزام ' + a + '%'}</div>
+        </div>
+        ${d ? `<span class="delta ${d > 0 ? 'up' : ''}">${d > 0 ? '+' : ''}${d} كجم</span>` : ''}
+      </div>`;
+    }).join('') : `<div class="empty"><div style="width:56px;height:56px;margin:0 auto 8px;border-radius:18px;background:var(--card2);color:var(--muted);display:grid;place-items:center">${IC.search}</div><h3>مفيش نتائج</h3><p>جرّب اسم تاني أو ضيف عميل جديد.</p><button class="btn" data-act="addclient">${IC.plus} ضيف عميل</button></div>`}
+    </div>
+  </div>
+  <button class="fab" data-act="addclient">${IC.plus}</button>`;
+}
+
+/* ---------------- FOLLOW ---------------- */
+function viewFollow() {
+  const active = db.clients.filter(c => c.active);
+  const pending = active.filter(c => !hasCheckin(c));
+  const done = active.filter(c => hasCheckin(c));
+  return `<div class="top"><h1>المتابعة اليومية</h1><div class="sp"></div><span class="chip">${todayLong()}</span></div>
+  <div class="wrap">
+    <div class="card" style="background:linear-gradient(135deg,var(--brand),var(--brand2));color:#fff;border:0">
+      <div style="display:flex;align-items:center;gap:14px">
+        ${ringSVG(active.length ? Math.round(done.length / active.length * 100) : 0)}
+        <div><div style="font-weight:800;font-size:16px">${done.length} من ${active.length} خلصوا</div>
+        <div style="font-size:12.5px;opacity:.85">سجّل متابعة كل عميل: أكله، مياهه، ووزنه</div></div>
+      </div>
+    </div>
+    <div class="sec"><h2>مستنيين المتابعة (${pending.length})</h2></div>
+    ${pending.length ? `<div class="list">${pending.map(c => `<div class="crow" data-act="openclient" data-id="${c.id}">
+      ${avatar(c)}<div class="mid"><div class="nm">${esc(c.name)}</div>
+      <div class="mt">آخر متابعة ${relDate(lastCheckin(c))}${adherence(c, 7) !== null ? ' · التزام ' + adherence(c, 7) + '%' : ''}</div></div>
+      <button class="btn sm" data-act="checkin" data-id="${c.id}">سجّل</button></div>`).join('')}</div>`
+      : `<div class="card" style="text-align:center;padding:20px"><div style="width:52px;height:52px;margin:0 auto;border-radius:17px;background:var(--ok-soft);color:var(--ok);display:grid;place-items:center">${IC.check}</div><div class="b">خلصت متابعات النهاردة كلها</div></div>`}
+    ${done.length ? `<div class="sec"><h2>تمت متابعتهم (${done.length})</h2></div>
+    <div class="list">${done.map(c => { const k = c.checkins.filter(x => x.date === today())[0]; return `<div class="crow" data-act="openclient" data-id="${c.id}">
+      ${avatar(c)}<div class="mid"><div class="nm">${esc(c.name)}</div>
+      <div class="mt">${(MEALS[k.meals] || ['—'])[0]} · مية ${k.water || 0} لتر${k.offPlan ? ' · خرج عن الخطة' : ''}</div></div>
+      <span class="chip ${(MEALS[k.meals] || ['', 'n'])[1]}">${(MEALS[k.meals] || ['تم'])[0]}</span></div>`; }).join('')}</div>` : ''}
+  </div>`;
+}
+
+/* ---------------- SETTINGS ---------------- */
+function viewSettings() {
+  let bytes = 0; try { bytes = new Blob([JSON.stringify(db)]).size; } catch (e) { }
+  const kb = (bytes / 1024).toFixed(0);
+  return `<div class="top"><h1>الإعدادات</h1></div>
+  <div class="wrap">
+    <div class="card">
+      <div class="two">
+        <div class="field"><label>اسم الكوتش</label><input value="${esc(db.coach.name)}" data-input="coachname" placeholder="اسمك"></div>
+        <div class="field"><label>واتساب الكوتش</label><input value="${esc(db.coach.phone || '')}" data-input="coachphone" inputmode="tel" placeholder="01xxxxxxxxx"></div>
+      </div>
+      <div class="small muted" style="margin:-4px 0 12px">رقمك بيتبعت في رابط العميل عشان يبعتلك متابعته عليه.</div>
+      <div class="field" style="margin-bottom:0"><label>الشكل</label>
+        <div class="seg">
+          ${[['auto', 'تلقائي'], ['light', 'فاتح'], ['dark', 'غامق']].map(([k, l]) => `<button class="${db.coach.theme === k ? 'on' : ''}" data-act="theme" data-t="${k}">${l}</button>`).join('')}
+        </div>
+      </div>
+    </div>
+
+    <div class="sec"><h2>النسخ الاحتياطي</h2></div>
+    <div class="card">
+      <div class="small muted" style="margin-bottom:12px">بياناتك محفوظة على الموبايل بس (${kb} كيلوبايت). اعمل نسخة احتياطية قبل ما تغيّر موبايل أو تمسح المتصفح.</div>
+      <div class="rowbtns">
+        <button class="btn ghost" data-act="export">${IC.down} تصدير</button>
+        <button class="btn ghost" data-act="import">${IC.up} استيراد</button>
+      </div>
+      <input type="file" id="filein" accept=".json,application/json" style="display:none">
+    </div>
+
+    <div class="sec"><h2>أدوات</h2></div>
+    <div class="card" style="padding:6px 16px">
+      <div class="ex" data-act="demo"><div class="nm">تحميل بيانات تجريبية</div><div class="st">3 عملاء</div></div>
+      <div class="ex" data-act="wipe"><div class="nm" style="color:var(--bad)">مسح كل البيانات</div><div class="st">مش بيترجع</div></div>
+    </div>
+
+    <div class="sec"><h2>عن التطبيق</h2></div>
+    <div class="card small muted">
+      <div class="b" style="color:var(--ink);font-size:15px;margin-bottom:4px">كوتش برو · نسخة الويب 1.0</div>
+      قاعدة بيانات ${FOODS.length} صنف أكل و${EXERCISES.length} تمرين. شغال أوفلاين بعد أول فتح.<br><br>
+      <b style="color:var(--ink)">الشات:</b> الرسايل بتتسجل هنا وبتتبعت للعميل على واتساب بضغطة.<br><br>
+      <b style="color:var(--ink)">للتشغيل الحقيقي متعدد الأجهزة</b> (العميل يسجل بنفسه، والشات يوصلك فورًا) محتاج سيرفر وقاعدة بيانات.
+    </div>
+    <div style="height:20px"></div>
+  </div>`;
+}
+
+function ringSVG(pct) {
+  const size = 62, r = (size - 9) / 2, c = 2 * Math.PI * r, off = c * (1 - clamp(pct, 0, 100) / 100);
+  return `<svg viewBox="0 0 ${size} ${size}" width="${size}" height="${size}" style="width:${size}px;height:${size}px;flex:0 0 auto">
+    <circle cx="${size / 2}" cy="${size / 2}" r="${r}" fill="none" stroke="rgba(255,255,255,.3)" stroke-width="6"/>
+    <circle cx="${size / 2}" cy="${size / 2}" r="${r}" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"
+      stroke-dasharray="${c.toFixed(1)}" stroke-dashoffset="${off.toFixed(1)}" transform="rotate(-90 ${size / 2} ${size / 2})"/>
+    <text x="${size / 2}" y="${size / 2 + 5}" text-anchor="middle" font-size="14" font-weight="800" fill="#fff">${pct}%</text>
+  </svg>`;
+}
+
+/* ============ 4. CLIENT DETAIL ============ */
+function viewClient(r) {
+  const c = getClient(r.id);
+  if (!c) return `<div class="wrap" style="padding-top:40px"><div class="empty"><h3>العميل مش موجود</h3><button class="btn" data-act="go" data-h="#/clients">رجوع للعملاء</button></div></div>`;
+  state.tab = r.tab;
+  const tabs = [['overview', 'نظرة'], ['program', 'البرنامج'], ['food', 'الأكل'], ['measure', 'قياسات'], ['checkin', 'متابعة'], ['chat', 'شات']];
+  return `<div class="top">
+    <button class="icon-btn" data-act="go" data-h="#/clients">${IC.back}</button>
+    <div style="min-width:0"><h1 style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(c.name)}</h1></div>
+    <div class="sp"></div>
+    ${c.phone ? `<button class="icon-btn" data-act="waclient" data-id="${c.id}" style="color:#25D366">${IC.wa}</button>` : ''}
+    <button class="icon-btn" data-act="editclient" data-id="${c.id}">${IC.gear}</button>
+  </div>
+  <div class="wrap">
+    <div class="tabs">${tabs.map(([k, l]) => `<button class="${r.tab === k ? 'on' : ''}" data-act="gotab" data-id="${c.id}" data-tab="${k}">${l}</button>`).join('')}</div>
+    <div style="height:14px"></div>
+    ${({ overview: tabOverview, program: tabProgram, food: tabFood, measure: tabMeasure, checkin: tabCheckin, chat: tabChat }[r.tab] || tabOverview)(c)}
+  </div>`;
+}
+
+/* ---------- overview ---------- */
+function tabOverview(c) {
+  const a = adherence(c, 7), w = lastWeight(c), d = weightDelta(c);
+  const k = c.checkins.filter(x => x.date === today())[0];
+  return `
+  <div class="card" style="display:flex;gap:14px;align-items:center">
+    ${avatar(c)}
+    <div style="flex:1;min-width:0">
+      <div class="b" style="font-size:16px">${esc(c.name)}</div>
+      <div class="small muted">${esc(c.goal || 'بدون هدف')}${c.startDate ? ' · بدأ ' + fmtDate(c.startDate) : ''}${c.phone ? ' · ' + esc(c.phone) : ''}</div>
+    </div>
+    <span class="chip ${c.active ? 'g' : 'n'}">${c.active ? 'نشط' : 'موقوف'}</span>
+  </div>
+
+  <div class="stat3" style="margin-top:10px">
+    <div class="s"><div class="v">${w || '—'}</div><div class="l">الوزن كجم</div></div>
+    <div class="s"><div class="v" style="color:${d > 0 ? 'var(--warn)' : d < 0 ? 'var(--ok)' : 'var(--ink)'}">${d ? (d > 0 ? '+' : '') + d : '—'}</div><div class="l">التغيير</div></div>
+    <div class="s"><div class="v">${a === null ? '—' : a + '%'}</div><div class="l">التزام ٧ أيام</div></div>
+  </div>
+
+  ${smartCard(c)}
+  <div class="sec"><h2>متابعة النهاردة</h2><div class="sp"></div>${k ? `<span class="chip ${(MEALS[k.meals] || ['', 'n'])[1]}">${(MEALS[k.meals] || ['تم'])[0]}</span>` : ''}</div>
+  <div class="card">
+    ${k ? `<div class="small">${k.meals === 'full' ? 'التزم بالخطة' : k.meals === 'part' ? 'التزم جزئي' : 'خرج عن الخطة'} · مية ${k.water || 0} لتر${k.offPlan ? ' · ' + esc(k.offPlan) : ''}</div>
+      ${k.note ? `<div class="note" style="margin-top:8px">${esc(k.note)}</div>` : ''}
+      <div style="height:12px"></div><button class="btn ghost full sm" data-act="checkin" data-id="${c.id}">تعديل متابعة النهاردة</button>`
+      : `<div class="small muted" style="margin-bottom:12px">لسه مسجلش متابعة النهاردة</div>
+        <button class="btn full" data-act="checkin" data-id="${c.id}">${IC.check} سجّل متابعة</button>`}
+  </div>
+
+  <div class="sec"><h2>الاشتراك</h2><div class="sp"></div><button class="link" data-act="editsub" data-id="${c.id}">تعديل</button></div>
+  <div class="card">
+    <div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:8px">
+      <span class="muted">الحصص</span><span class="b">${c.sub.used || 0} / ${c.sub.sessions || 0}</span>
+    </div>
+    <div class="bar ${subLeft(c) <= 2 ? 'warn' : 'ok'}"><i style="width:${c.sub.sessions ? Math.round((c.sub.used / c.sub.sessions) * 100) : 0}%"></i></div>
+    <div style="display:flex;justify-content:space-between;margin-top:10px;font-size:12.5px" class="muted">
+      <span>فاضل <b style="color:var(--ink)">${subLeft(c)}</b> حصة</span>
+      <span>${c.sub.paid ? 'مدفوع ' + c.sub.paid + ' من ' + c.sub.amount + ' ج' : (c.sub.amount ? c.sub.amount + ' ج' : '')}</span>
+    </div>
+    ${c.sub.nextDue ? `<div class="small" style="margin-top:8px;color:var(--warn);font-weight:700">التجديد: ${fmtDate(c.sub.nextDue)}</div>` : ''}
+  </div>
+
+  <div class="sec"><h2>ملخص وبرنامج</h2></div>
+  <div class="grid2">
+    <button class="card" style="text-align:right" data-act="gotab" data-id="${c.id}" data-tab="program">
+      <div class="b" style="font-size:14px">البرنامج التدريبي</div>
+      <div class="small muted" style="margin-top:4px">${c.program.days.length ? c.program.days.length + ' يوم · ' + c.program.days.reduce((n, d) => n + d.ex.length, 0) + ' تمرين' : 'لسه مفيش برنامج'}</div>
+    </button>
+    <button class="card" style="text-align:right" data-act="gotab" data-id="${c.id}" data-tab="food">
+      <div class="b" style="font-size:14px">الخطة الغذائية</div>
+      <div class="small muted" style="margin-top:4px">${c.plan.cal ? c.plan.cal + ' كالوري · ' + c.plan.protein + 'ج بروتين' : 'حدد السعرات والماكروز'}</div>
+    </button>
+  </div>
+
+  <div class="sec"><h2>أدوات سريعة</h2></div>
+  <div class="card" style="padding:6px 16px">
+    <div class="ex" data-act="clientlink" data-id="${c.id}"><div class="nm">${IC.share} رابط برنامج العميل</div><div class="st">يبعتله برنامجه</div></div>
+    <div class="ex" data-act="summary" data-id="${c.id}"><div class="nm">${IC.wa} ملخص الأسبوع</div><div class="st">رسالة واتساب</div></div>
+    <div class="ex" data-act="gotab" data-id="${c.id}" data-tab="chat"><div class="nm">${IC.chat} افتح الشات</div><div class="st">${c.chat.length} رسالة</div></div>
+  </div>
+
+  <div class="sec"><h2>ملاحظات</h2><div class="sp"></div><button class="link" data-act="addnote" data-id="${c.id}">+ ضيف</button></div>
+  <div class="card">
+    ${c.notes.length ? c.notes.slice().reverse().slice(0, 4).map(n => `<div style="padding:8px 0;border-bottom:1px dashed var(--line)">
+      <div class="small muted">${fmtDate(n.date)}</div><div class="small">${esc(n.text)}</div></div>`).join('') : `<div class="small muted">مفيش ملاحظات</div>`}
+  </div>
+  <div style="height:20px"></div>`;
+}
+
+/* ---------- program ---------- */
+function tabProgram(c) {
+  if (!c.program.days.length) return `<div class="card" style="text-align:center;padding:26px">
+    <div style="font-size:36px">${IC.dumbbell}</div>
+    <h3 style="margin:10px 0 6px">ابني برنامج ${esc(c.name)}</h3>
+    <p class="small muted" style="margin:0 0 16px">ضيف أيام التمرين، واختار التمارين من قاعدة بيانات ${EXERCISES.length} تمرين.</p>
+    <button class="btn full" data-act="addday" data-id="${c.id}">${IC.plus} ضيف يوم تمرين</button>
+    <div style="height:8px"></div>
+    <button class="btn ghost full" data-act="templates" data-id="${c.id}">استخدم برنامج جاهز</button>
+  </div>`;
+
+  return c.program.days.map((d, i) => `<div class="card" style="margin-bottom:10px">
+    <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px">
+      <div style="width:30px;height:30px;border-radius:10px;background:var(--brand-soft);color:var(--brand);display:grid;place-items:center;font-weight:800;font-size:13px">${i + 1}</div>
+      <div style="flex:1;min-width:0"><div class="b">${esc(d.name)}</div><div class="small muted">${esc(d.focus || '')}</div></div>
+      <button class="icon-btn" style="width:32px;height:32px" data-act="delday" data-id="${c.id}" data-i="${i}">${IC.trash}</button>
+    </div>
+    ${d.ex.map((e, j) => `<div class="ex">
+      <div class="nm">${esc(e.name)}<div class="small muted" style="font-weight:600">${e.sets} سِت × ${esc(e.reps)}${e.rest ? ' · راحة ' + e.rest + 'ث' : ''}</div></div>
+      ${e.yt ? `<a class="chip" style="color:#00CFFF;text-decoration:none" href="${e.yt}" target="_blank" rel="noopener">▶ شرح</a>` : ''}
+      <button class="icon-btn" style="width:28px;height:28px;border:0;background:none;box-shadow:none;color:var(--muted)" data-act="delex" data-id="${c.id}" data-i="${i}" data-j="${j}">✕</button>
+    </div>`).join('') || `<div class="small muted" style="padding:6px 0">مفيش تمارين</div>`}
+    <button class="btn soft full sm" style="margin-top:10px" data-act="addex" data-id="${c.id}" data-i="${i}">${IC.plus} ضيف تمرين</button>
+  </div>`).join('') + `
+  <button class="btn ghost full" data-act="addday" data-id="${c.id}">${IC.plus} ضيف يوم تمرين</button>
+  <div style="height:8px"></div>
+  <button class="btn ghost full" data-act="clientlink" data-id="${c.id}">${IC.share} ابعت البرنامج للعميل</button>
+  <div style="height:8px"></div>
+  <button class="btn ghost full" data-act="printplan" data-id="${c.id}">🖨 طباعة / حفظ PDF</button>`;
+}
+
+/* ---------- food ---------- */
+function tabFood(c) {
+  const items = foodItems(today(), c);
+  const t = macroOf(items);
+  const P = c.plan;
+  const pct = (v, tgt) => tgt ? clamp(Math.round(v / tgt * 100), 0, 100) : 0;
+  return `<div class="card">
+    <div style="display:flex;align-items:center"><div class="b" style="flex:1">أهداف ${esc(c.name)} اليومية</div>
+      <button class="link" style="font-size:12px;font-weight:800;color:var(--brand)" data-act="editplan" data-id="${c.id}">تعديل</button></div>
+    <div class="stat3" style="margin-top:12px">
+      <div class="s"><div class="v">${P.cal || '—'}</div><div class="l">كالوري</div></div>
+      <div class="s"><div class="v">${P.protein || '—'}</div><div class="l">بروتين</div></div>
+      <div class="s"><div class="v">${P.water || '—'}</div><div class="l">مية لتر</div></div>
+    </div>
+    <div class="two" style="margin-top:10px">
+      <div class="s" style="background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:10px;text-align:center"><div class="v b">${P.carbs || '—'}</div><div class="small muted">كارب</div></div>
+      <div class="s" style="background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:10px;text-align:center"><div class="v b">${P.fat || '—'}</div><div class="small muted">دهون</div></div>
+    </div>
+    ${P.note ? `<div class="note" style="margin-top:10px">${esc(P.note)}</div>` : ''}
+  </div>
+  ${P.ramadan ? `<div class="card" style="border:1px solid #F5FF00">
+    <div class="b" style="margin-bottom:6px">🌙 وضع رمضان</div>
+    <div class="small muted" style="line-height:1.9">قسّم سعرات اليوم بين الإفطار والسحور. خلي أغلب البروتين في السحور عشان الشبع، وأخّر الكارب التقيل لبعد التمرين. وزّع المية (${P.water || 3} لتر) بالتساوي من الإفطار للإمساك — متشربهاش مرة واحدة.</div>
+  </div>` : ''}
+
+  <div class="sec"><h2>أكل النهاردة</h2><div class="sp"></div><button class="link" data-act="addfood" data-id="${c.id}">+ ضيف صنف</button></div>
+  <div class="card">
+    <div style="display:flex;gap:8px;align-items:baseline"><div style="font-size:22px;font-weight:800">${t.kcal}</div><div class="small muted">من ${P.cal || 0} كالوري</div></div>
+    <div class="bar" style="margin:8px 0 12px"><i style="width:${pct(t.kcal, P.cal)}%"></i></div>
+    <div class="stat3">
+      <div class="s"><div class="v" style="font-size:14px">${t.p}ج</div><div class="l">بروتين ${P.protein ? '· ' + pct(t.p, P.protein) + '%' : ''}</div></div>
+      <div class="s"><div class="v" style="font-size:14px">${t.c}ج</div><div class="l">كارب</div></div>
+      <div class="s"><div class="v" style="font-size:14px">${t.f}ج</div><div class="l">دهون</div></div>
+    </div>
+    ${items.length ? `<div style="margin-top:12px">${items.map(it => {
+    const f = FOODS[it.i] || ['—']; const k = num(it.g) / 100;
+    return `<div class="ex"><div class="nm">${esc(f[0])}<div class="small muted" style="font-weight:600">${it.g} جم · ${Math.round(f[2] * k)} كالوري</div></div>
+      <button class="icon-btn" style="width:28px;height:28px;border:0;background:none;box-shadow:none;color:var(--muted)" data-act="delfood" data-id="${c.id}" data-li="${it.id}">✕</button></div>`;
+  }).join('')}</div>` : `<div class="small muted" style="margin-top:12px">مفيش أصناف مسجلة النهاردة</div>`}
+  </div>
+  <div class="sec"><h2>قائمة التسوق</h2><div class="sp"></div><button class="link" data-act="genshop" data-id="${c.id}">ولّد من آخر 7 أيام</button></div>
+  <div class="card" style="padding:6px 16px">
+    ${(c.shop && c.shop.length) ? c.shop.map((s, i) => `<div class="ex" data-act="shopcheck" data-id="${c.id}" data-i="${i}" style="cursor:pointer">
+      <div class="chk ${s.done ? 'on' : ''}">✓</div>
+      <div class="nm" style="${s.done ? 'text-decoration:line-through;opacity:.6' : ''}">${esc(s.n)}<div class="small muted" style="font-weight:600">${Math.round(s.g)} جم / أسبوع</div></div>
+    </div>`).join('') : `<div class="small muted" style="padding:14px 0">اضغط «ولّد» وهتتجمع أصناف أكل ${esc(c.name)} آخر 7 أيام بالجرامات.</div>`}
+  </div>
+
+  <div class="sec"><h2>قاعدة بيانات الأكل</h2></div>
+  <button class="card" style="width:100%;text-align:right;display:flex;gap:12px;align-items:center" data-act="fooddb">
+    <div style="width:38px;height:38px;border-radius:12px;background:var(--ok-soft);color:var(--ok);display:grid;place-items:center">${IC.apple}</div>
+    <div style="flex:1"><div class="b">${FOODS.length} صنف</div><div class="small muted">أطباق مصرية، بروتين، كارب، خضار…</div></div>
+    ${IC.back}
+  </button>
+  <div style="height:20px"></div>`;
+}
+
+/* ---------- measurements ---------- */
+function tabMeasure(c) {
+  const s = weightSeries(c);
+  const ms = c.measurements.slice().sort((a, b) => a.date < b.date ? 1 : -1);
+  return `<div class="card">
+    <div style="display:flex;align-items:center;margin-bottom:6px"><div class="b" style="flex:1">تطور الوزن</div>
+      <button class="btn sm soft" data-act="addmeasure" data-id="${c.id}">${IC.plus} قياس</button></div>
+    ${chartSVG(s)}
+  </div>
+  <div class="sec"><h2>صور التقدم</h2><div class="sp"></div><button class="link" data-act="addphoto" data-id="${c.id}">+ ضيف صورة</button></div>
+  <div class="card">
+    ${(c.photos && c.photos.length) ? `<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px">${c.photos.map((p, i) => `<div>
+      <img src="${p.img}" data-act="viewphoto" data-id="${c.id}" data-i="${i}" style="width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:12px;cursor:pointer;border:1px solid var(--line)">
+      <div class="small muted" style="text-align:center;margin-top:4px">${fmtDate(p.d)}${p.note ? ' · ' + esc(p.note) : ''}</div>
+    </div>`).join('')}</div>` : `<div class="small muted">صور قبل/بعد بتتصغّر وتتخزن على جهازك بس — مبتتبعتش لأي سيرفر.</div>`}
+  </div>
+
+  <div class="sec"><h2>سجل القياسات</h2><div class="sp"></div><span class="small muted">${c.measurements.length} قياس</span></div>
+  <div class="card" style="padding:6px 16px">
+    ${ms.length ? ms.map((m, i) => {
+    const prev = ms[i + 1]; const d = prev && num(prev.weight) ? r1(num(m.weight) - num(prev.weight)) : 0;
+    return `<div class="ex"><div class="nm">${fmtDate(m.date)}
+        <div class="small muted" style="font-weight:600">${[m.weight ? m.weight + ' كجم' : '', m.waist ? 'وسط ' + m.waist : '', m.chest ? 'صدر ' + m.chest : '', m.arm ? 'ذراع ' + m.arm : '', m.bfat ? 'دهون ' + m.bfat + '%' : ''].filter(Boolean).join(' · ')}</div></div>
+      ${d ? `<span class="delta ${d > 0 ? 'up' : ''}">${d > 0 ? '+' : ''}${d}</span>` : ''}</div>`;
+  }).join('') : `<div class="small muted" style="padding:14px 0">مفيش قياسات — ضيف أول قياس</div>`}
+  </div>
+  <div style="height:20px"></div>`;
+}
+function chartSVG(series) {
+  if (series.length < 2) return `<div class="empty" style="padding:22px"><div class="big">📈</div><div class="small">محتاج قياسين على الأقل عشان يظهر المنحنى</div></div>`;
+  const w = 320, h = 140, pad = { t: 12, r: 8, b: 22, l: 30 };
+  const ys = series.map(p => p.v);
+  let mn = Math.min(...ys), mx = Math.max(...ys);
+  if (mn === mx) { mn -= 1; mx += 1; }
+  const padv = (mx - mn) * .18; mn -= padv; mx += padv;
+  const X = i => pad.l + (w - pad.l - pad.r) * (i / (series.length - 1));
+  const Y = v => pad.t + (h - pad.t - pad.b) * (1 - (v - mn) / (mx - mn));
+  const pts = series.map((p, i) => [X(i), Y(p.v)]);
+  const line = pts.map((p, i) => (i ? 'L' : 'M') + p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join(' ');
+  const area = line + ` L ${pts[pts.length - 1][0].toFixed(1)} ${h - pad.b} L ${pts[0][0].toFixed(1)} ${h - pad.b} Z`;
+  const grid = [0, .5, 1].map(f => { const v = mn + (mx - mn) * f, y = Y(v); return `<line x1="${pad.l}" x2="${w - pad.r}" y1="${y.toFixed(1)}" y2="${y.toFixed(1)}" stroke="var(--line)" stroke-width="1"/><text x="${pad.l - 6}" y="${(y + 3).toFixed(1)}" font-size="9" fill="var(--muted)" text-anchor="end">${r1(v)}</text>`; }).join('');
+  const dots = pts.map((p, i) => `<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="${i === pts.length - 1 ? 4 : 2.4}" fill="${i === pts.length - 1 ? 'var(--brand)' : 'var(--card)'}" stroke="var(--brand)" stroke-width="2"/>`).join('');
+  const last = pts[pts.length - 1];
+  return `<svg viewBox="0 0 ${w} ${h}" style="width:100%;height:auto;display:block;overflow:visible">
+    <defs><linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--brand)" stop-opacity=".28"/><stop offset="1" stop-color="var(--brand)" stop-opacity="0"/></linearGradient></defs>
+    ${grid}<path d="${area}" fill="url(#g1)"/><path d="${line}" fill="none" stroke="var(--brand)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+    ${dots}
+    <text x="${last[0].toFixed(1)}" y="${(last[1] - 10).toFixed(1)}" font-size="10" font-weight="700" fill="var(--brand)" text-anchor="middle">${series[series.length - 1].v}</text>
+    <text x="${pad.l}" y="${h - 5}" font-size="9" fill="var(--muted)">${shortDate(series[0].d)}</text>
+    <text x="${w - pad.r}" y="${h - 5}" font-size="9" fill="var(--muted)" text-anchor="end">${shortDate(series[series.length - 1].d)}</text>
+  </svg>`;
+}
+
+/* ---------- check-ins ---------- */
+function tabCheckin(c) {
+  const k = c.checkins.filter(x => x.date === today())[0];
+  const hist = c.checkins.slice().sort((a, b) => a.date < b.date ? 1 : -1);
+  return `<div class="card">
+    <div class="b" style="margin-bottom:10px">متابعة النهاردة</div>
+    ${k ? `<div class="note">مسجلة: ${(MEALS[k.meals] || ['—'])[0]} · مية ${k.water || 0} لتر${k.note ? ' · ' + esc(k.note) : ''}</div><div style="height:10px"></div>` : ''}
+    <button class="btn ${k ? 'ghost' : ''} full" data-act="checkin" data-id="${c.id}">${k ? 'تعديل المتابعة' : 'سجّل متابعة النهاردة'}</button>
+  </div>
+  <div class="sec"><h2>السجل</h2><div class="sp"></div><span class="small muted">${c.checkins.length} متابعة</span></div>
+  <div class="card" style="padding:6px 16px">
+    ${hist.length ? hist.slice(0, 30).map(x => `<div class="ex"><div class="nm">${fmtDate(x.date)}
+      <div class="small muted" style="font-weight:600">${(MEALS[x.meals] || ['—'])[0]} · ${x.water || 0} لتر${x.offPlan ? ' · ' + esc(x.offPlan) : ''}${x.note ? ' · ' + esc(x.note) : ''}</div></div>
+      <span class="chip ${(MEALS[x.meals] || ['', 'n'])[1]}">${(MEALS[x.meals] || ['—'])[0]}</span></div>`).join('') : `<div class="small muted" style="padding:14px 0">مفيش متابعات بعد</div>`}
+  </div>
+  <div style="height:20px"></div>`;
+}
+
+/* ---------- chat ---------- */
+const TEMPLATES = [
+  'صباح الخير يا بطل، ابعتلي صور أكل النهاردة',
+  'فاكر تشرب ميتك النهاردة؟',
+  'تمرين النهاردة تمام؟ ابعتلي الأوزان اللي لعبتها',
+  'إيه أخبار وزنك الصبح؟ سجله هنا',
+  'أسبوعك كان جامد، كمّل كده',
+  'لو حسّيت بأي وجع أو تعب قولي فورًا'
+];
+function tabChat(c) {
+  return `<div class="card" style="padding:12px">
+    <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px">
+      <div class="badge">${IC.wa} بيتبعت على واتساب</div>
+      <div class="sp" style="flex:1"></div>
+      <button class="small" style="color:var(--brand);font-weight:800" data-act="pasteclient" data-id="${c.id}">سجّل رد العميل</button>
+    </div>
+    <div class="thread" id="thread">
+      ${c.chat.length ? c.chat.slice(-60).map(m => `<div class="bubble ${m.from === 'coach' ? 'coach' : 'client'}">${esc(m.text)}<span class="t">${fmtDate(m.date)} · ${m.from === 'coach' ? 'أنت' : 'العميل'}</span></div>`).join('')
+      : `<div class="empty" style="padding:26px"><div class="big">${IC.chat}</div><div class="small">مفيش رسايل — ابدأ بالتحية أو اختار رسالة سريعة</div></div>`}
+    </div>
+  </div>
+  <div class="sec"><h2>رسايل سريعة</h2></div>
+  <div style="display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;scrollbar-width:none">
+    ${TEMPLATES.map((t, i) => `<button class="btn ghost sm" style="flex:0 0 auto;font-weight:600" data-act="usetpl" data-id="${c.id}" data-i="${i}">${esc(t.slice(0, 28))}…</button>`).join('')}
+  </div>
+  <div class="card" style="margin-top:10px;padding:10px">
+    <textarea id="chatbox" placeholder="اكتب رسالتك…" style="width:100%;border:0;background:none;outline:none;min-height:60px;font-size:14px;resize:none"></textarea>
+    <div class="rowbtns">
+      <button class="btn ghost sm" data-act="savelocal" data-id="${c.id}">حفظ بس</button>
+      <button class="btn sm" data-act="sendchat" data-id="${c.id}">${IC.wa} ابعت واتساب</button>
+    </div>
+  </div>
+  <div class="small muted" style="margin-top:10px;line-height:1.7">الرسالة بتتسجل هنا وبتفتح واتساب على رقم ${esc(c.phone || 'العميل')} بالنص جاهز. رد العميل يوصلك على واتساب، وتقدر تسجله هنا.</div>
+  <div style="height:20px"></div>`;
+}
+
+function smartCard(c) {
+  const sug = autoTargets(c), ins = insights(c);
+  if (!sug && !ins.length) return '';
+  const tone = { ok: ['--ok', '--ok-soft'], warn: ['--warn', '--warn-soft'], bad: ['--bad', '--bad-soft'], brand: ['--brand', '--brand-soft'] };
+  return `<div class="sec"><h2>تحليل ذكي</h2></div>
+  <div class="card">
+    ${ins.length ? ins.slice(0, 4).map(i => {
+      const [fg, bg] = tone[i.tone] || tone.brand;
+      return `<div class="ex" style="align-items:flex-start">
+        <div style="width:26px;height:26px;border-radius:9px;display:grid;place-items:center;background:var(${bg});color:var(${fg});flex:0 0 auto">${i.tone === 'ok' ? IC.check : IC.chart}</div>
+        <div class="nm" style="font-weight:600;font-size:13px;line-height:1.5">${esc(i.text)}</div></div>`;
+    }).join('') : `<div class="small muted">مفيش ملاحظات دلوقتي</div>`}
+    ${sug ? `<div class="hr"></div>
+      <div class="small muted" style="margin-bottom:8px">أهداف محسوبة من وزنه وطوله وسنه وهدفه (Mifflin-St Jeor، حرق يومي ${sug.tdee} كالوري):</div>
+      <div class="stat3">
+        <div class="s"><div class="v">${sug.cal}</div><div class="l">كالوري</div></div>
+        <div class="s"><div class="v">${sug.protein}</div><div class="l">بروتين</div></div>
+        <div class="s"><div class="v">${sug.water}</div><div class="l">مية لتر</div></div>
+      </div>
+      <button class="btn soft full sm" style="margin-top:10px" data-act="applytargets" data-id="${c.id}">طبّق الأهداف دي</button>`
+      : `<div class="small muted" style="margin-top:8px">ضيف سنه وطوله في بياناته عشان أحسب أهدافه تلقائي.</div>`}
+  </div>`;
+}
+
+/* ============ 5. SHEETS, ACTIONS, CLIENT MODE ============ */
+const sheetBody = () => $('#sheet-body');
+
+/* ---------- client form ---------- */
+function openClientForm(id) {
+  const c = id ? getClient(id) : null;
+  const goals = ['تنشيف', 'تضخيم', 'لياقة', 'تحسين قوام', 'قوة', 'تأهيل'];
+  sheet(c ? 'تعديل بيانات العميل' : 'عميل جديد', `
+    <div class="field"><label>الاسم *</label><input id="f-name" value="${c ? esc(c.name) : ''}" placeholder="اسم العميل"></div>
+    <div class="two">
+      <div class="field"><label>الموبايل</label><input id="f-phone" inputmode="tel" value="${c ? esc(c.phone || '') : ''}" placeholder="01xxxxxxxxx"></div>
+      <div class="field"><label>الهدف</label><select id="f-goal">${goals.map(g => `<option ${c && c.goal === g ? 'selected' : ''}>${g}</option>`).join('')}</select></div>
+    </div>
+    <div class="two">
+      <div class="field"><label>تاريخ البداية</label><input id="f-start" type="date" value="${c ? (c.startDate || today()) : today()}"></div>
+      <div class="field"><label>الحصص</label><input id="f-sessions" inputmode="numeric" value="${c ? (c.sub.sessions || '') : ''}" placeholder="12"></div>
+    </div>
+    <div class="two">
+      <div class="field"><label>قيمة الاشتراك (ج)</label><input id="f-amount" inputmode="numeric" value="${c ? (c.sub.amount || '') : ''}" placeholder="2000"></div>
+      <div class="field"><label>المدفوع (ج)</label><input id="f-paid" inputmode="numeric" value="${c ? (c.sub.paid || '') : ''}" placeholder="2000"></div>
+    </div>
+    <div class="three">
+      <div class="field"><label>السن</label><input id="f-age" inputmode="numeric" value="${c && c.stats.age ? c.stats.age : ''}" placeholder="24"></div>
+      <div class="field"><label>الطول (سم)</label><input id="f-height" inputmode="numeric" value="${c && c.stats.height ? c.stats.height : ''}" placeholder="175"></div>
+      <div class="field"><label>النوع</label><select id="f-sex"><option value="m" ${c && c.stats.sex === 'f' ? '' : 'selected'}>رجل</option><option value="f" ${c && c.stats.sex === 'f' ? 'selected' : ''}>ست</option></select></div>
+    </div>
+    <div class="field"><label>النشاط اليومي</label><select id="f-act">${ACTIVITY.map(([v, l]) => `<option value="${v}" ${c && c.stats.activity === v ? 'selected' : ''}>${l}</option>`).join('')}</select></div>
+    <div class="field"><label>ملاحظات عن الحالة</label><textarea id="f-notes" placeholder="إصابات، أمراض، تفضيلات…">${c ? esc((c.notes[c.notes.length - 1] || {}).text || '') : ''}</textarea></div>
+    <button class="btn full" data-act="saveclient" data-id="${id || ''}">${c ? 'حفظ التعديلات' : 'ضيف العميل'}</button>
+    ${c ? `<div style="height:8px"></div><button class="btn danger full" data-act="delclient" data-id="${c.id}">حذف العميل</button>` : ''}
+  `);
+}
+function saveClient(id) {
+  const b = sheetBody();
+  const name = $('#f-name', b).value.trim();
+  if (!name) { toast('اكتب اسم العميل'); return; }
+  const data = {
+    name, phone: $('#f-phone', b).value.trim(), goal: $('#f-goal', b).value,
+    startDate: $('#f-start', b).value,
+    stats: { age: num($('#f-age', b).value), height: num($('#f-height', b).value), sex: $('#f-sex', b).value, activity: num($('#f-act', b).value) || 1.375 },
+    sub: {
+      sessions: num($('#f-sessions', b).value), amount: num($('#f-amount', b).value),
+      paid: num($('#f-paid', b).value)
+    }
+  };
+  const note = $('#f-notes', b).value.trim();
+  let c;
+  if (id) { c = getClient(id); Object.assign(c, data); c.sub = Object.assign(c.sub, data.sub); c.stats = Object.assign(c.stats, data.stats); }
+  else {
+    c = normClient(Object.assign({ id: uid('c'), checkins: [], measurements: [], chat: [], notes: [], log: [], program: { days: [] } }, data));
+    c.stats = Object.assign({ age: 0, height: 0, sex: 'm', activity: 1.375 }, data.stats || {});
+    db.clients.unshift(c);
+  }
+  if (note && !c.notes.some(n => n.text === note)) c.notes.push({ id: uid('n'), date: today(), text: note });
+  touch(c); closeSheet(); render(); toast(id ? 'تم التعديل' : 'تمت إضافة ' + name);
+}
+
+/* ---------- check-in ---------- */
+function openCheckin(id) {
+  const c = getClient(id);
+  const k = c.checkins.filter(x => x.date === today())[0] || {};
+  sheet(`متابعة ${esc(c.name)} — ${todayLong()}`, `
+    <div class="field"><label>الأكل كان زي الخطة؟</label>
+      <div class="seg" id="f-meals">
+        ${[['full', 'التزم'], ['part', 'جزئي'], ['no', 'خرج']].map(([v, l]) => `<button data-v="${v}" class="${(k.meals || 'full') === v ? 'on' : ''}">${l}</button>`).join('')}
+      </div>
+    </div>
+    <div class="two">
+      <div class="field"><label>مية (لتر)</label><input id="f-water" inputmode="decimal" value="${k.water || ''}" placeholder="3"></div>
+      <div class="field"><label>الوزن النهاردة (كجم)</label><input id="f-weight" inputmode="decimal" value="${k.weight || ''}" placeholder="80"></div>
+    </div>
+    <div class="field"><label>أكل برا الخطة</label><input id="f-off" value="${esc(k.offPlan || '')}" placeholder="مثال: ساندوتش شاورما"></div>
+    <div class="field"><label>ملاحظات / رد العميل</label><textarea id="f-cnote" placeholder="طاقة، نوم، التزام…">${esc(k.note || '')}</textarea></div>
+    <button class="btn full" data-act="savecheckin" data-id="${id}">حفظ المتابعة</button>
+    <div style="height:8px"></div>
+    <button class="btn ghost full" data-act="askcheckin" data-id="${id}">${IC.wa} ابعت أسئلة المتابعة للعميل</button>
+  `, b => {
+    $$('#f-meals button', b).forEach(btn => btn.onclick = () => {
+      $$('#f-meals button', b).forEach(x => x.classList.remove('on')); btn.classList.add('on');
+    });
+  });
+}
+function saveCheckin(id) {
+  const c = getClient(id), b = sheetBody();
+  const meals = ($('#f-meals .on', b) || {}).dataset ? $('#f-meals .on', b).dataset.v : 'full';
+  const data = { date: today(), meals, water: num($('#f-water', b).value), offPlan: $('#f-off', b).value.trim(), note: $('#f-cnote', b).value.trim(), weight: num($('#f-weight', b).value) };
+  const ex = c.checkins.findIndex(x => x.date === today());
+  if (ex >= 0) c.checkins[ex] = Object.assign(c.checkins[ex], data);
+  else c.checkins.push(Object.assign({ id: uid('k') }, data));
+  if (data.weight) {
+    const m = c.measurements.find(x => x.date === today());
+    if (m) m.weight = data.weight; else c.measurements.push({ id: uid('m'), date: today(), weight: data.weight });
+  }
+  touch(c); closeSheet(); render(); toast('تم حفظ المتابعة');
+}
+function askCheckinText(c) {
+  return `أهلاً ${c.name} 👋\nمتابعة النهاردة:\n1) الأكل كان زي الخطة؟\n2) شربت كام لتر مية؟\n3) أكلت حاجة برا الخطة؟\n4) وزنك الصبح كام؟\nابعتلي صور الأكل لو تقدر 💪`;
+}
+
+/* ---------- measurement ---------- */
+function openMeasure(id) {
+  const c = getClient(id);
+  sheet('قياس جديد — ' + esc(c.name), `
+    <div class="two">
+      <div class="field"><label>التاريخ</label><input id="m-date" type="date" value="${today()}"></div>
+      <div class="field"><label>الوزن (كجم)</label><input id="m-weight" inputmode="decimal" placeholder="80"></div>
+    </div>
+    <div class="three">
+      <div class="field"><label>الوسط</label><input id="m-waist" inputmode="decimal" placeholder="سم"></div>
+      <div class="field"><label>الصدر</label><input id="m-chest" inputmode="decimal" placeholder="سم"></div>
+      <div class="field"><label>الذراع</label><input id="m-arm" inputmode="decimal" placeholder="سم"></div>
+    </div>
+    <div class="two">
+      <div class="field"><label>الفخذ</label><input id="m-thigh" inputmode="decimal" placeholder="سم"></div>
+      <div class="field"><label>نسبة الدهون %</label><input id="m-bfat" inputmode="decimal" placeholder="%"></div>
+    </div>
+    <button class="btn full" data-act="savemeasure" data-id="${id}">حفظ القياس</button>
+  `);
+}
+function saveMeasure(id) {
+  const c = getClient(id), b = sheetBody();
+  const m = {
+    id: uid('m'), date: $('#m-date', b).value || today(),
+    weight: num($('#m-weight', b).value), waist: num($('#m-waist', b).value), chest: num($('#m-chest', b).value),
+    arm: num($('#m-arm', b).value), thigh: num($('#m-thigh', b).value), bfat: num($('#m-bfat', b).value)
+  };
+  if (!m.weight && !m.waist && !m.chest && !m.arm && !m.thigh && !m.bfat) { toast('اكتب قياس واحد على الأقل'); return; }
+  c.measurements.push(m); touch(c); closeSheet(); render(); toast('تم حفظ القياس');
+}
+
+/* ---------- plan ---------- */
+function openPlan(id) {
+  const c = getClient(id), P = c.plan;
+  sheet('الخطة الغذائية — ' + esc(c.name), `
+    <div class="two">
+      <div class="field"><label>سعرات</label><input id="p-cal" inputmode="numeric" value="${P.cal || ''}" placeholder="2200"></div>
+      <div class="field"><label>بروتين (ج)</label><input id="p-p" inputmode="numeric" value="${P.protein || ''}" placeholder="180"></div>
+    </div>
+    <div class="three">
+      <div class="field"><label>كارب (ج)</label><input id="p-c" inputmode="numeric" value="${P.carbs || ''}" placeholder="220"></div>
+      <div class="field"><label>دهون (ج)</label><input id="p-f" inputmode="numeric" value="${P.fat || ''}" placeholder="70"></div>
+      <div class="field"><label>مية (لتر)</label><input id="p-w" inputmode="decimal" value="${P.water || ''}" placeholder="3"></div>
+    </div>
+    <div class="field"><label>ملاحظات الخطة</label><textarea id="p-note" placeholder="عدد الوجبات، ممنوعات، توقيت…">${esc(P.note || '')}</textarea></div>
+    <label style="display:flex;gap:8px;align-items:center;margin-bottom:12px;font-weight:700;font-size:14px"><input type="checkbox" id="p-ram" style="width:18px;height:18px" ${P.ramadan ? 'checked' : ''}> وضع رمضان — إرشادات إفطار/سحور وتنبيه المية</label>
+    <button class="btn soft full" data-act="autoplan" data-id="${id}" style="margin-bottom:8px">احسب تلقائي من وزنه وهدفه</button>
+    <button class="btn full" data-act="saveplan" data-id="${id}">حفظ الخطة</button>
+  `);
+}
+
+/* ---------- subscription ---------- */
+function openSub(id) {
+  const c = getClient(id), s = c.sub;
+  sheet('الاشتراك — ' + esc(c.name), `
+    <div class="two">
+      <div class="field"><label>عدد الحصص</label><input id="s-total" inputmode="numeric" value="${s.sessions || ''}" placeholder="12"></div>
+      <div class="field"><label>اتلعبت</label><input id="s-used" inputmode="numeric" value="${s.used || ''}" placeholder="3"></div>
+    </div>
+    <div class="two">
+      <div class="field"><label>القيمة (ج)</label><input id="s-amount" inputmode="numeric" value="${s.amount || ''}" placeholder="2000"></div>
+      <div class="field"><label>المدفوع (ج)</label><input id="s-paid" inputmode="numeric" value="${s.paid || ''}" placeholder="2000"></div>
+    </div>
+    <div class="field"><label>تاريخ التجديد</label><input id="s-due" type="date" value="${s.nextDue || ''}"></div>
+    <button class="btn full" data-act="savesub" data-id="${id}">حفظ</button>
+  `);
+}
+
+/* ---------- program builders ---------- */
+function openAddDay(id) {
+  const c = getClient(id);
+  sheet('يوم تمرين جديد', `
+    <div class="field"><label>اسم اليوم</label><input id="d-name" placeholder="يوم 1 — صدر وتراي" value="يوم ${c.program.days.length + 1}"></div>
+    <div class="field"><label>العضلات المستهدفة</label><input id="d-focus" placeholder="صدر + ترايسبس"></div>
+    <button class="btn full" data-act="saveday" data-id="${id}">ضيف اليوم</button>
+  `);
+}
+function openExPicker(id, dayIdx) {
+  sheet('اختار تمرين', `
+    <div class="search" style="margin-bottom:10px">${IC.search}<input id="ex-q" placeholder="ابحث باسم التمرين…" value="${esc(state.exQ)}"></div>
+    <div style="display:flex;gap:6px;overflow-x:auto;padding-bottom:8px" id="ex-muscles">
+      ${MUSCLES.map(m => `<button class="btn ${state.exMuscle === m ? '' : 'ghost'} sm" style="flex:0 0 auto;font-weight:700" data-m="${m}">${m}</button>`).join('')}
+    </div>
+    <div id="ex-list">${exListHTML()}</div>
+  `, b => {
+    const refresh = () => { $('#ex-list', b).innerHTML = exListHTML(); bindExList(b, id, dayIdx); };
+    $('#ex-q', b).oninput = e => { state.exQ = e.target.value; refresh(); };
+    $$('#ex-muscles button', b).forEach(btn => btn.onclick = () => {
+      state.exMuscle = btn.dataset.m;
+      $$('#ex-muscles button', b).forEach(x => x.className = 'btn ghost sm');
+      btn.className = 'btn sm';
+      refresh();
+    });
+    bindExList(b, id, dayIdx);
+  });
+}
+function exListHTML() {
+  const q = state.exQ.trim().toLowerCase();
+  let list = EXERCISES.filter(e => (state.exMuscle === 'الكل' || e[1] === state.exMuscle) &&
+    (!q || e[0].toLowerCase().includes(q) || (e[4] || '').toLowerCase().includes(q)));
+  if (!list.length) return `<div class="empty" style="padding:20px"><div class="small">مفيش تمرين بالاسم ده</div></div>`;
+  return list.map((e, i) => {
+    const gi = EXERCISES.indexOf(e);
+    return `<div class="ex" data-pick="${gi}"><div class="nm">${esc(e[0])}<div class="small muted" style="font-weight:600">${e[1]} · ${e[2]} · ${e[3]}</div></div>${e[5] ? `<a class="chip" style="color:var(--cy,#00CFFF);text-decoration:none" href="${e[5]}" target="_blank" rel="noopener" onclick="event.stopPropagation()">▶ شرح</a>` : ''}<span class="chip">${e[1]}</span></div>`;
+  }).join('');
+}
+function bindExList(b, id, dayIdx) {
+  $$('[data-pick]', b).forEach(row => row.onclick = () => {
+    const ex = EXERCISES[+row.dataset.pick];
+    const c = getClient(id), day = c.program.days[dayIdx];
+    day.ex.push({ id: uid('e'), name: ex[0], muscle: ex[1], sets: 3, reps: '10-12', rest: 90, weight: '', yt: ex[5] || '' });
+    touch(c); closeSheet(); render();
+    setTimeout(() => openExDetail(id, dayIdx, day.ex.length - 1), 260);
+  });
+}
+function openExDetail(id, dayIdx, exIdx) {
+  const c = getClient(id), e = c.program.days[dayIdx].ex[exIdx];
+  sheet(esc(e.name), `
+    <div class="three">
+      <div class="field"><label>سِت</label><input id="e-sets" inputmode="numeric" value="${e.sets}"></div>
+      <div class="field"><label>عدات</label><input id="e-reps" value="${esc(e.reps)}" placeholder="10-12"></div>
+      <div class="field"><label>راحة (ث)</label><input id="e-rest" inputmode="numeric" value="${e.rest || 90}"></div>
+    </div>
+    <div class="field"><label>ملاحظة للعميل</label><input id="e-note" value="${esc(e.note || '')}" placeholder="مثال: بالتدريج، آخر سِت خفيف"></div>
+    <button class="btn full" data-act="saveex" data-id="${id}" data-i="${dayIdx}" data-j="${exIdx}">حفظ التمرين</button>
+  `);
+}
+function openTemplates(id) {
+  const T = [
+    { n: '3 أيام — Full Body', d: [['يوم 1 — جسم كامل', 'كل الجسم', ['سكوات بار', 'بنش برس بار', 'سحب أرضي', 'كتف دامبل', 'بلانك']], ['يوم 2 — دفع', 'صدر + كتف + تراي', ['بنش مايل دامبل', 'تفتيح كابل', 'كتف دامبل', 'تراي كابل', 'سمانة واقف']], ['يوم 3 — سحب', 'ظهر + باي', ['سحب أمامي واسع', 'تجديف دامبل', 'رفعة رومانية', 'بايسبس بار', 'كرانش']]] },
+    { n: '4 أيام — Upper/Lower', d: [['يوم 1 — علوي', 'صدر + ظهر', ['بنش برس بار', 'سحب أمامي واسع', 'كتف دامبل', 'سحب أرضي', 'بايسبس بار', 'تراي كابل']], ['يوم 2 — سفلي', 'أرجل + بطن', ['سكوات بار', 'ليج برس', 'رفعة رومانية', 'ليج كيرل', 'سمانة واقف', 'بلانك']], ['يوم 3 — علوي', 'أكتاف + ذراع', ['كتف بار أمامي', 'رفرفة جانبي', 'تفتيح كابل', 'بايسبس دامبل', 'تراي فرنسي', 'شراغ دامبل']], ['يوم 4 — سفلي', 'أرجل + كارديو', ['ليج برس', 'لانجز', 'ليج إكستنشن', 'سمانة جالس', 'مشي سريع']]] },
+    { n: '5 أيام — بروش سبليت', d: [['يوم 1 — صدر', 'صدر', ['بنش برس بار', 'بنش مايل دامبل', 'تفتيح دامبل', 'ديبس صدر']], ['يوم 2 — ظهر', 'ظهر', ['سحب أمامي واسع', 'تي بار', 'سحب أرضي', 'بارفكس']], ['يوم 3 — أرجل', 'أرجل', ['سكوات بار', 'ليج برس', 'ليج كيرل', 'سمانة واقف']], ['يوم 4 — أكتاف', 'أكتاف', ['كتف بار أمامي', 'رفرفة جانبي', 'رفرفة عالي كابل', 'شراغ دامبل']], ['يوم 5 — ذراع + بطن', 'ذراع', ['بايسبس بار', 'هامر كيرل', 'تراي كابل', 'تراي فرنسي', 'كرانش']]] }
+  ];
+  sheet('برامج جاهزة', `
+    <div class="small muted" style="margin-bottom:12px">اختار برنامج جاهز وهيتضاف لـ ${esc(getClient(id).name)} وتقدر تعدله.</div>
+    ${T.map((t, i) => `<div class="card" style="margin-bottom:8px;padding:14px" data-tpl="${i}">
+      <div class="b">${t.n}</div><div class="small muted">${t.d.map(d => d[0].split('—')[1]).join(' · ')}</div>
+    </div>`).join('')}
+  `, b => {
+    $$('[data-tpl]', b).forEach(el => el.onclick = () => {
+      const t = T[+el.dataset.tpl], c = getClient(id);
+      c.program.days = t.d.map(d => ({
+        id: uid('d'), name: d[0], focus: d[1],
+        ex: d[2].map(nm => { const e = EXERCISES.find(x => x[0] === nm) || [nm, '', '', '']; return { id: uid('e'), name: e[0], muscle: e[1], sets: 3, reps: '10-12', rest: 90, yt: e[5] || '' }; })
+      }));
+      touch(c); closeSheet(); render(); toast('تم إضافة البرنامج');
+    });
+  });
+}
+
+/* ---------- food ---------- */
+function openFoodPicker(id) {
+  sheet('ضيف صنف', `
+    <div class="search" style="margin-bottom:10px">${IC.search}<input id="fd-q" placeholder="ابحث: فول، فراخ، كشري…" value="${esc(state.foodQ)}"></div>
+    <div style="display:flex;gap:6px;overflow-x:auto;padding-bottom:8px" id="fd-cats">
+      ${FOOD_CATS.map(m => `<button class="btn ${state.foodCat === m ? '' : 'ghost'} sm" style="flex:0 0 auto;font-weight:700" data-c="${m}">${m}</button>`).join('')}
+    </div>
+    <div id="fd-list">${foodListHTML()}</div>
+  `, b => {
+    const refresh = () => { $('#fd-list', b).innerHTML = foodListHTML(); bindFoodList(b, id); };
+    $('#fd-q', b).oninput = e => { state.foodQ = e.target.value; refresh(); };
+    $$('#fd-cats button', b).forEach(btn => btn.onclick = () => {
+      state.foodCat = btn.dataset.c;
+      $$('#fd-cats button', b).forEach(x => x.className = 'btn ghost sm'); btn.className = 'btn sm';
+      refresh();
+    });
+    bindFoodList(b, id);
+  });
+}
+function foodListHTML() {
+  const q = state.foodQ.trim().toLowerCase();
+  let list = FOODS.map((f, i) => [f, i]).filter(([f]) => (state.foodCat === 'الكل' || f[1] === state.foodCat) &&
+    (!q || f[0].toLowerCase().includes(q) || (f[8] || '').toLowerCase().includes(q)));
+  if (!list.length) return `<div class="empty" style="padding:20px"><div class="small">مفيش صنف بالاسم ده</div></div>`;
+  return list.map(([f, i]) => `<div class="ex" data-food="${i}"><div class="nm">${esc(f[0])}<div class="small muted" style="font-weight:600">${f[2]} كالوري · ${f[3]}ج بروتين / 100 جم</div></div><span class="chip">${f[7]}جم</span></div>`).join('');
+}
+function bindFoodList(b, id) {
+  $$('[data-food]', b).forEach(row => row.onclick = () => {
+    const i = +row.dataset.food, f = FOODS[i];
+    sheet(esc(f[0]), `
+      <div class="small muted" style="margin-bottom:12px">لكل 100 جم: ${f[2]} كالوري · ${f[3]}ج بروتين · ${f[4]}ج كارب · ${f[5]}ج دهون</div>
+      <div class="field"><label>الكمية (جم) — ${f[6]} ≈ ${f[7]} جم</label><input id="fd-g" inputmode="decimal" value="${f[7]}"></div>
+      <div id="fd-preview" class="note" style="margin-bottom:12px"></div>
+      <button class="btn full" data-act="savefood" data-id="${id}" data-fi="${i}">ضيف لليوم</button>
+    `, sb => {
+      const upd = () => {
+        const g = num($('#fd-g', sb).value), k = g / 100;
+        $('#fd-preview', sb).innerHTML = `<b>${Math.round(f[2] * k)}</b> كالوري · <b>${r1(f[3] * k)}</b>ج بروتين · ${r1(f[4] * k)}ج كارب · ${r1(f[5] * k)}ج دهون`;
+      };
+      $('#fd-g', sb).oninput = upd; upd();
+    });
+  });
+}
+function openFoodDB() {
+  sheet('قاعدة بيانات الأكل', `
+    <div class="search" style="margin-bottom:10px">${IC.search}<input id="db-q" placeholder="ابحث…"></div>
+    <div id="db-list">${foodListHTML()}</div>
+  `, b => {
+    $('#db-q', b).oninput = e => { state.foodQ = e.target.value; $('#db-list', b).innerHTML = foodListHTML(); };
+  });
+}
+
+/* ---------- client link ---------- */
+function clientPayload(c) {
+  return {
+    n: c.name, g: c.goal || '', p: c.phone || '', cn: db.coach.name, cp: db.coach.phone || '',
+    w: { days: c.program.days.map(d => ({ n: d.name, f: d.focus || '', ex: d.ex.map(e => ({ n: e.name, s: e.sets, r: e.reps, rest: e.rest || 90, nt: e.note || '', yt: e.yt || '' })) })) },
+    pl: { cal: c.plan.cal, p: c.plan.protein, c: c.plan.carbs, f: c.plan.fat, w: c.plan.water, note: c.plan.note || '', r: !!c.plan.ramadan }
+  };
+}
+function b64enc(obj) {
+  return btoa(unescape(encodeURIComponent(JSON.stringify(obj)))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+}
+function b64dec(s) {
+  try {
+    let x = String(s).replace(/-/g, '+').replace(/_/g, '/');
+    while (x.length % 4) x += '=';
+    return JSON.parse(decodeURIComponent(escape(atob(x))));
+  } catch (e) { return null; }
+}
+function appURL() {
+  const base = location.href.split('#')[0];
+  return base;
+}
+function openClientLink(id) {
+  const c = getClient(id);
+  const link = appURL() + '#/c=' + b64enc(clientPayload(c));
+  const long = link.length > 1800;
+  sheet('رابط برنامج العميل', `
+    <div class="small muted" style="margin-bottom:12px">الرابط ده فيه برنامج ${esc(c.name)} وخطته الغذائية. افتحه من أي موبايل وهيشوف برنامجه، يعلّم على التمارين، ويبعتلك ملخص على واتساب.</div>
+    <div class="note" style="word-break:break-all;font-size:11px;max-height:110px;overflow:auto">${esc(link)}</div>
+    ${long ? `<div class="small" style="color:var(--warn);margin-top:8px">الرابط طويل شوية (${link.length} حرف) — ممكن يتقسم في بعض البرامج، الأفضل تبعته واتساب.</div>` : ''}
+    <div style="height:12px"></div>
+    <button class="btn full" data-act="copyclientlink" data-id="${c.id}">${IC.copy} انسخ الرابط</button>
+    <div style="height:8px"></div>
+    <div class="rowbtns">
+      <button class="btn ghost" data-act="waclientlink" data-id="${c.id}">${IC.wa} واتساب</button>
+      <button class="btn ghost" data-act="previewclient" data-id="${c.id}">معاينة</button>
+    </div>
+  `);
+}
+function weeklySummary(c) {
+  const a = adherence(c, 7), w = lastWeight(c), d = weightDelta(c);
+  const cs = c.checkins.filter(k => dayDiff(k.date, today()) < 7).sort((x, y) => x.date < y.date ? -1 : 1);
+  const lines = [];
+  lines.push(`أهلاً ${c.name} 👋 ملخص أسبوعك:`);
+  if (w) lines.push(`⚖️ وزنك: ${w} كجم${d ? ` (${d > 0 ? '+' : ''}${d} كجم)` : ''}`);
+  if (a !== null) lines.push(`✅ التزامك بالأكل: ${a}%`);
+  if (cs.length) lines.push(`📋 متابعات: ${cs.length} يوم من 7`);
+  const offs = cs.filter(k => k.offPlan).map(k => k.offPlan);
+  if (offs.length) lines.push(`🍔 خرجت عن الخطة: ${[...new Set(offs)].slice(0, 3).join('، ')}`);
+  if (c.program.days.length) lines.push(`🏋️ برنامجك: ${c.program.days.length} أيام تمرين`);
+  lines.push('كمّل كده 💪');
+  return lines.join('\n');
+}
+function openSummary(id) {
+  const c = getClient(id);
+  const txt = weeklySummary(c);
+  sheet('ملخص الأسبوع — ' + esc(c.name), `
+    <div class="note" style="white-space:pre-wrap;margin-bottom:12px">${esc(txt)}</div>
+    <div class="rowbtns">
+      <button class="btn ghost" data-act="copysummary" data-id="${c.id}">${IC.copy} نسخ</button>
+      <button class="btn" data-act="wasummary" data-id="${c.id}">${IC.wa} ابعت</button>
+    </div>
+  `);
+}
+
+/* ---------- notes / paste ---------- */
+function openNote(id) {
+  sheet('ملاحظة', `<div class="field"><textarea id="n-text" placeholder="اكتب ملاحظة…"></textarea></div>
+  <button class="btn full" data-act="savenote" data-id="${id}">حفظ</button>`);
+}
+function openPasteClient(id) {
+  sheet('سجّل رد العميل', `<div class="small muted" style="margin-bottom:10px">الصق رد العميل من واتساب عشان يتحفظ في الشات.</div>
+  <div class="field"><textarea id="pc-text" placeholder="رد العميل…"></textarea></div>
+  <button class="btn full" data-act="savepaste" data-id="${id}">حفظ الرد</button>`);
+}
+
+/* ---------- export / import ---------- */
+function doExport() {
+  download(`coachpro-backup-${today()}.json`, JSON.stringify(db, null, 2));
+  toast('تم تنزيل النسخة الاحتياطية');
+}
+function doImport(file) {
+  const fr = new FileReader();
+  fr.onload = () => {
+    try {
+      const o = JSON.parse(fr.result);
+      if (!o.clients) throw new Error('bad');
+      if (!confirm('هيتم استبدال البيانات الحالية بالنسخة المستوردة. متأكد؟')) return;
+      db = Object.assign(blank(), o); db.clients.forEach(normClient);
+      localStorage.setItem(KEY, JSON.stringify(db)); applyTheme(); render(); toast('تم الاستيراد');
+    } catch (e) { toast('الملف مش صحيح'); }
+  };
+  fr.readAsText(file);
+}
+
+/* ---------- demo ---------- */
+function loadDemo() {
+  const mk = (name, goal, phone, weight, daysAgo, prog, plan) => {
+    const c = normClient({ id: uid('c'), name, goal, phone, startDate: today(), stats: { age: 26, height: 176, sex: 'm', activity: 1.55 }, sub: { sessions: 12, used: 4, amount: 2400, paid: 2400 }, program: { days: prog }, plan });
+    const dir = (goal === 'تضخيم') ? 1 : -1;
+    let w = weight - 4 * dir;
+    for (let i = 5; i >= 0; i--) {
+      c.measurements.push({ id: uid('m'), date: iso(new Date(Date.now() - (i * 7 + daysAgo) * 864e5)), weight: r1(w + Math.sin(i) * .3), waist: 88 - i * dir * .6, chest: 100 + i * .25, arm: 35 + i * .12 });
+      w += .7 * dir;
+    }
+    for (let i = 6; i >= 0; i--) {
+      if (i === 0) continue;
+      c.checkins.push({ id: uid('k'), date: iso(new Date(Date.now() - i * 864e5)), meals: i % 4 === 0 ? 'part' : 'full', water: 2 + (i % 3) * .5, offPlan: i === 3 ? 'شاورما' : '', note: '' });
+    }
+    c.chat.push({ id: uid('m'), date: iso(new Date(Date.now() - 2 * 864e5)), from: 'coach', text: 'إزيك يا بطل، ابعتلي صور أكل النهاردة 💪' });
+    c.chat.push({ id: uid('m'), date: iso(new Date(Date.now() - 2 * 864e5)), from: 'client', text: 'تمام يا كوتش، هبعتهم بعد الغدا' });
+    return c;
+  };
+  const P1 = { days: [['يوم 1 — صدر وتراي', 'صدر + ترايسبس', ['بنش برس بار', 'بنش مايل دامبل', 'تفتيح كابل', 'تراي كابل', 'ديبس تراي']], ['يوم 2 — ظهر وباي', 'ظهر + بايسبس', ['سحب أمامي واسع', 'تجديف دامبل', 'سحب أرضي', 'بايسبس بار', 'هامر كيرل']], ['يوم 3 — أرجل', 'أرجل + بطن', ['سكوات بار', 'ليج برس', 'رفعة رومانية', 'سمانة واقف', 'بلانك']]] };
+  const mkProg = P => P.days.map(d => ({ id: uid('d'), name: d[0], focus: d[1], ex: d[2].map(nm => { const e = EXERCISES.find(x => x[0] === nm) || [nm]; return { id: uid('e'), name: e[0], muscle: e[1] || '', sets: 3, reps: '10-12', rest: 90, yt: e[5] || '' }; }) }));
+  db.clients = [
+    mk('أحمد سيد', 'تنشيف', '01001234567', 86, 0, mkProg(P1), { cal: 2100, protein: 180, carbs: 190, fat: 60, water: 3 }),
+    mk('محمود عبد الله', 'تضخيم', '01112223344', 72, 1, mkProg(P1), { cal: 3000, protein: 160, carbs: 380, fat: 80, water: 4 }),
+    mk('سارة حسن', 'تحسين قوام', '01223334455', 63, 2, mkProg(P1), { cal: 1700, protein: 120, carbs: 160, fat: 55, water: 2.5 })
+  ];
+  db.clients[2].stats = { age: 23, height: 163, sex: 'f', activity: 1.375 };
+  db.clients[2].checkins.push({ id: uid('k'), date: today(), meals: 'full', water: 2.5, offPlan: '', note: 'الطاقة حلوة النهاردة' });
+  const fidx = n => FOODS.findIndex(f => f[0].includes(n));
+  db.clients[0].log = [['رز', 250, 0], ['فراخ', 180, 0], ['بيض', 100, 0], ['رز', 200, 1], ['فراخ', 150, 1], ['شوفان', 80, 2]]
+    .map(([n, g, dd]) => ({ id: uid('l'), date: iso(new Date(Date.now() - dd * 864e5)), i: fidx(n), g }))
+    .filter(l => l.i >= 0);
+  save(); render(); toast('تم تحميل بيانات تجريبية');
+}
+
+/* ============ CLIENT MODE ============ */
+/* ---------- print / PDF export ---------- */
+function planHTML(c) {
+  const P = c.plan;
+  const days = c.program.days.map(d => `<h3>${esc(d.name)}${d.focus ? ' — ' + esc(d.focus) : ''}</h3>
+    <table>${d.ex.map(e => `<tr><td>${esc(e.name)}</td><td dir="ltr">${e.sets} × ${esc(e.reps)}</td><td>${e.rest ? 'راحة ' + e.rest + 'ث' : ''}</td><td>${esc(e.note || '')}</td></tr>`).join('')}</table>`).join('');
+  const shop = (c.shop || []).filter(x => !x.done).map(x => `<li>${esc(x.n)} — ${Math.round(x.g)} جم</li>`).join('');
+  return `<!doctype html><html dir="rtl" lang="ar"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>برنامج ${esc(c.name)}</title><style>
+  body{font-family:'Segoe UI',Tahoma,Arial,sans-serif;padding:24px;color:#111;max-width:700px;margin:auto;line-height:1.7}
+  h1{font-size:20px;margin:0} h2{font-size:15px;margin:20px 0 6px;border-bottom:2px solid #22c55e;padding-bottom:4px} h3{font-size:13px;margin:14px 0 4px}
+  table{width:100%;border-collapse:collapse;font-size:12px} td{border-bottom:1px solid #ddd;padding:5px 4px;vertical-align:top}
+  .muted{color:#666;font-size:12px} ul{font-size:13px;margin:6px 0}</style></head><body>
+  <h1>Coach Loai Hassan</h1><div class="muted">برنامج ${esc(c.name)} · ${todayLong()}</div>
+  <h2>الخطة الغذائية</h2><div class="muted">سعرات ${P.cal || '—'} · بروتين ${P.protein || '—'} جم · كارب ${P.carbs || '—'} جم · دهون ${P.fat || '—'} جم · مية ${P.water || '—'} لتر${P.ramadan ? ' · 🌙 وضع رمضان' : ''}</div>
+  ${P.note ? `<p class="muted">${esc(P.note)}</p>` : ''}
+  <h2>برنامج التمرين</h2>${days || '<p class="muted">لسه مفيش أيام تمرين.</p>'}
+  ${shop ? `<h2>قائمة التسوق</h2><ul>${shop}</ul>` : ''}
+  <p class="muted" style="margin-top:24px">للحفظ PDF: اختار «حفظ كـ PDF» من نافذة الطباعة.</p>
+  <script>window.print()<\/script></body></html>`;
+}
+
+const CK = 'coachpro.clientlog.v1';
+function renderClientMode(payload) {
+  const data = b64dec(payload);
+  const app = $('#app');
+  app.classList.add('cmode');
+  $('#tabbar').innerHTML = '';
+  window.scrollTo(0, 0);
+  if (!data) { $('#view').innerHTML = `<div class="wrap" style="padding-top:50px"><div class="empty"><h3>الرابط مش سليم</h3><p>اطلب من الكوتش يبعته تاني.</p></div></div>`; return; }
+  let log = {};
+  try { log = JSON.parse(localStorage.getItem(CK) || '{}'); } catch (e) { }
+  const key = data.n;
+  log[key] = log[key] || { done: {}, checkins: [] };
+  const dayKey = today();
+  const done = log[key].done[dayKey] || {};
+  const days = data.w.days || [];
+  if (state.dayIdx >= days.length) state.dayIdx = 0;
+  const day = days[state.dayIdx];
+  const totalEx = days.reduce((n, d) => n + d.ex.length, 0);
+  const doneCount = Object.values(done).filter(Boolean).length;
+  const pct = totalEx ? Math.round(doneCount / totalEx * 100) : 0;
+  const pl = data.pl || {};
+
+  $('#view').innerHTML = `
+  <div class="hero">
+    <div class="brand">Coach Loai Hassan</div>
+    <div class="hi">برنامجك التدريبي</div>
+    <div class="nm">${esc(data.n)}</div>
+    <div class="dt">مع كوتش ${esc(data.cn || '')} · ${todayLong()}</div>
+    <div class="row"><div class="pill">${IC.dumbbell}<b>${days.length}</b> أيام</div><div class="pill">${IC.check}<b>${pct}%</b> النهاردة</div></div>
+  </div>
+  <div class="wrap">
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:8px"><span class="muted">تمرين النهاردة</span><span class="b" dir="ltr">${doneCount} / ${totalEx}</span></div>
+      <div class="bar ok"><i style="width:${pct}%"></i></div>
+    </div>
+    <div class="tabs" style="margin-top:12px">
+      ${days.map((d, i) => `<button class="${state.dayIdx === i ? 'on' : ''}" data-act="cmday" data-i="${i}">${esc((d.n || '').split('—')[0].trim() || 'يوم ' + (i + 1))}</button>`).join('')}
+    </div>
+    ${day ? `<div class="card" style="margin-top:12px">
+      <div class="b">${esc(day.n)}</div><div class="small muted" style="margin-bottom:8px">${esc(day.f || '')}</div>
+      ${day.ex.map((e, j) => `<div class="ex" data-act="cmtoggle" data-j="${j}">
+        <div class="chk ${done[j] ? 'on' : ''}">✓</div>
+        <div class="nm">${esc(e.n)}<div class="small muted" style="font-weight:600">${e.s} × ${esc(e.r)}${e.rest ? ' · راحة ' + e.rest + 'ث' : ''}${e.nt ? ' · ' + esc(e.nt) : ''}</div></div>
+        ${e.yt ? `<a class="chip" style="color:#00CFFF;text-decoration:none" href="${e.yt}" target="_blank" rel="noopener" onclick="event.stopPropagation()">▶ شرح</a>` : ''}
+      </div>`).join('')}
+      <button class="btn ok full" style="margin-top:12px" data-act="cmsendwork">${IC.wa} ابعت للكوتش إنك خلصت</button>
+    </div>` : `<div class="card" style="margin-top:12px"><div class="small muted">لسه الكوتش مابعتش تمارين.</div></div>`}
+
+    <div class="sec"><h2>خطتك الغذائية</h2></div>
+    <div class="card">
+      <div class="stat3">
+        <div class="s"><div class="v">${pl.cal || '—'}</div><div class="l">كالوري</div></div>
+        <div class="s"><div class="v">${pl.p || '—'}</div><div class="l">بروتين</div></div>
+        <div class="s"><div class="v">${pl.w || '—'}</div><div class="l">مية لتر</div></div>
+      </div>
+      ${pl.note ? `<div class="note" style="margin-top:10px">${esc(pl.note)}</div>` : ''}
+      ${pl.r ? `<div class="note" style="margin-top:10px;border:1px solid #F5FF00">🌙 وضع رمضان: قسّم وجباتك بين الإفطار والسحور، خلي البروتين العالي في السحور، ووزّع المية من الإفطار للإمساك.</div>` : ''}
+    </div>
+
+    <div class="sec"><h2>متابعة النهاردة</h2></div>
+    <div class="card">
+      <div class="field"><label>وزنك الصبح (كجم)</label><input id="cm-w" inputmode="decimal" placeholder="80"></div>
+      <div class="field"><label>الأكل كان زي الخطة؟</label>
+        <div class="seg" id="cm-meals"><button data-v="full" class="on">التزم</button><button data-v="part">جزئي</button><button data-v="no">خرج</button></div>
+      </div>
+      <div class="field"><label>مية (لتر)</label><input id="cm-water" inputmode="decimal" placeholder="3"></div>
+      <div class="field"><label>ملاحظة للكوتش</label><textarea id="cm-note" placeholder="إيه أخبارك النهاردة؟"></textarea></div>
+      <button class="btn full" data-act="cmsendcheck">${IC.wa} ابعت متابعة النهاردة</button>
+      <div class="small muted" style="margin-top:10px;text-align:center">بيتبعت على واتساب الكوتش</div>
+    </div>
+    <div style="height:24px"></div>
+  </div>`;
+
+  $$('#cm-meals button').forEach(b => b.onclick = () => { $$('#cm-meals button').forEach(x => x.classList.remove('on')); b.classList.add('on'); });
+  $('#app').dataset.cm = payload;
+  window.__cm = { data, log, key, done, dayKey, day, days };
+}
+function cmSave() {
+  const cm = window.__cm; if (!cm) return;
+  localStorage.setItem(CK, JSON.stringify(cm.log));
+}
+function cmToggle(j) {
+  const cm = window.__cm; if (!cm) return;
+  cm.done[j] = !cm.done[j];
+  cm.log[cm.key].done[cm.dayKey] = cm.done;
+  cmSave(); renderClientMode($('#app').dataset.cm);
+}
+function cmWorkText() {
+  const cm = window.__cm; if (!cm) return '';
+  const list = cm.day.ex.map((e, j) => `${cm.done[j] ? '✅' : '⬜'} ${e.n} — ${e.s}×${e.r}`).join('\n');
+  return `تمرين النهاردة (${cm.day.n}):\n${list}\n\nإجمالي ${Object.values(cm.done).filter(Boolean).length} تمرين خلص.`;
+}
+function cmCheckText() {
+  const meals = ($('#cm-meals .on') || { dataset: { v: 'full' } }).dataset.v;
+  const m = { full: 'التزم بالخطة', part: 'جزئي', no: 'خرج عن الخطة' }[meals];
+  return `متابعة ${todayLong()}\n⚖️ الوزن: ${$('#cm-w').value || '—'} كجم\n🍽️ الأكل: ${m}\n💧 مية: ${$('#cm-water').value || '—'} لتر\n📝 ${$('#cm-note').value || '—'}`;
+}
+function cmSend(text) {
+  const cm = window.__cm; if (!cm) return;
+  const phone = cm.data.cp;
+  const url = phone ? waLink(phone, text) : `https://wa.me/?text=${encodeURIComponent(text)}`;
+  window.open(url, '_blank');
+}
+
+/* ============ EVENTS ============ */
+document.addEventListener('click', e => {
+  const el = e.target.closest('[data-act]');
+  if (!el) return;
+  const a = el.dataset.act, id = el.dataset.id, i = +el.dataset.i, j = +el.dataset.j;
+  switch (a) {
+    case 'genshop': { const c = getClient(id); const agg = {};
+      (c.log || []).filter(l => dayDiff(l.date, today()) < 7).forEach(l => { const f = FOODS[l.i]; if (!f) return; agg[f[0]] = (agg[f[0]] || 0) + num(l.g); });
+      c.shop = Object.keys(agg).sort().map(n => ({ n, g: agg[n], done: false }));
+      touch(c); save(); render(); toast(c.shop.length ? 'اتولّدت قائمة التسوق' : 'مفيش أكل متسجل آخر 7 أيام'); break; }
+    case 'shopcheck': { const c = getClient(id); const it = (c.shop || [])[+el.dataset.i]; if (it) { it.done = !it.done; save(); render(); } break; }
+    case 'addphoto': { const inp = document.createElement('input'); inp.type = 'file'; inp.accept = 'image/*';
+      inp.onchange = () => { const f = inp.files && inp.files[0]; if (!f) return; const rd = new FileReader();
+        rd.onload = () => { const img = new Image(); img.onload = () => {
+          const sc = Math.min(1, 480 / img.width); const cv = document.createElement('canvas');
+          cv.width = Math.round(img.width * sc); cv.height = Math.round(img.height * sc);
+          cv.getContext('2d').drawImage(img, 0, 0, cv.width, cv.height);
+          const url = cv.toDataURL('image/jpeg', 0.7);
+          const c = getClient(id); (c.photos = c.photos || []).unshift({ d: today(), img: url, note: '' }); touch(c);
+          try { save(); render(); toast('اتحفظت الصورة'); } catch (e) { c.photos.shift(); toast('مساحة التخزين مليانة — امسح صور قديمة'); }
+        }; img.src = rd.result; };
+        rd.readAsDataURL(f); };
+      inp.click(); break; }
+    case 'viewphoto': { const c = getClient(id), pi = +el.dataset.i, p = (c.photos || [])[pi]; if (!p) break;
+      sheet('صورة تقدم — ' + fmtDate(p.d), `<img src="${p.img}" style="width:100%;border-radius:14px">
+        <div class="field" style="margin-top:12px"><label>ملاحظة</label><input id="ph-note" value="${esc(p.note || '')}" placeholder="مثال: بداية التنشيف"></div>
+        <button class="btn full" data-act="savephotonote" data-id="${c.id}" data-i="${pi}">حفظ الملاحظة</button>
+        <div style="height:8px"></div>
+        <button class="btn ghost full" style="color:#FF8C42" data-act="delphoto" data-id="${c.id}" data-i="${pi}">حذف الصورة</button>`); break; }
+    case 'savephotonote': { const c = getClient(id), p = (c.photos || [])[+el.dataset.i]; if (p) { p.note = $('#ph-note', sheetBody()).value.trim(); touch(c); save(); closeSheet(); render(); } break; }
+    case 'delphoto': { const c = getClient(id); if (confirm('حذف الصورة؟')) { (c.photos || []).splice(+el.dataset.i, 1); touch(c); save(); closeSheet(); render(); } break; }
+    case 'printplan': { const c = getClient(id); const w = window.open('', '_blank');
+      if (!w) { toast('المتصفح مانع النافذة — اسمح بالنوافذ المنبثقة'); break; }
+      w.document.write(planHTML(c)); w.document.close(); break; }
+    case 'go': go(el.dataset.h); break;
+    case 'gotab': go(`#/client/${id}/${el.dataset.tab}`); break;
+    case 'openclient': go(`#/client/${id}/${el.dataset.tab || 'overview'}`); break;
+    case 'filter': state.filter = el.dataset.f; render(); break;
+    case 'addclient': openClientForm(); break;
+    case 'editclient': openClientForm(id); break;
+    case 'saveclient': saveClient(id || null); break;
+    case 'delclient': if (confirm('حذف العميل وكل بياناته؟')) { db.clients = db.clients.filter(c => c.id !== id); save(); closeSheet(); go('#/clients'); render(); toast('تم الحذف'); } break;
+    case 'checkin': openCheckin(id); break;
+    case 'savecheckin': saveCheckin(id); break;
+    case 'askcheckin': { const c = getClient(id); closeSheet(); window.open(waLink(c.phone, askCheckinText(c)), '_blank'); break; }
+    case 'addmeasure': openMeasure(id); break;
+    case 'savemeasure': saveMeasure(id); break;
+    case 'editplan': openPlan(id); break;
+    case 'saveplan': { const c = getClient(id), b = sheetBody(); c.plan = { cal: num($('#p-cal', b).value), protein: num($('#p-p', b).value), carbs: num($('#p-c', b).value), fat: num($('#p-f', b).value), water: num($('#p-w', b).value), note: $('#p-note', b).value.trim(), ramadan: $('#p-ram', b).checked }; touch(c); closeSheet(); render(); toast('تم حفظ الخطة'); break; }
+    case 'editsub': openSub(id); break;
+    case 'autoplan': {
+      const c = getClient(id), t = autoTargets(c);
+      if (!t) { toast('محتاج السن والطول وقياس وزن أول'); break; }
+      const b = sheetBody();
+      $('#p-cal', b).value = t.cal; $('#p-p', b).value = t.protein; $('#p-c', b).value = t.carbs; $('#p-f', b).value = t.fat; $('#p-w', b).value = t.water;
+      toast(`محسوب على ${t.tdee} كالوري حرق يومي`);
+      break;
+    }
+    case 'applytargets': {
+      const c = getClient(id), t = autoTargets(c);
+      if (!t) { toast('محتاج السن والطول أول'); break; }
+      c.plan = Object.assign(c.plan, { cal: t.cal, protein: t.protein, carbs: t.carbs, fat: t.fat, water: t.water });
+      touch(c); render(); toast('تم تطبيق الأهداف');
+      break;
+    }
+    case 'savesub': { const c = getClient(id), b = sheetBody(); c.sub = { sessions: num($('#s-total', b).value), used: num($('#s-used', b).value), amount: num($('#s-amount', b).value), paid: num($('#s-paid', b).value), nextDue: $('#s-due', b).value }; touch(c); closeSheet(); render(); toast('تم الحفظ'); break; }
+    case 'addday': openAddDay(id); break;
+    case 'saveday': { const c = getClient(id), b = sheetBody(); c.program.days.push({ id: uid('d'), name: $('#d-name', b).value.trim() || 'يوم', focus: $('#d-focus', b).value.trim(), ex: [] }); touch(c); closeSheet(); render(); break; }
+    case 'delday': { const c = getClient(id); if (confirm('حذف اليوم؟')) { c.program.days.splice(i, 1); touch(c); render(); } break; }
+    case 'addex': openExPicker(id, i); break;
+    case 'delex': { const c = getClient(id); c.program.days[i].ex.splice(j, 1); touch(c); render(); break; }
+    case 'saveex': { const c = getClient(id), b = sheetBody(), ex = c.program.days[i].ex[j]; ex.sets = num($('#e-sets', b).value) || 3; ex.reps = $('#e-reps', b).value.trim() || '10-12'; ex.rest = num($('#e-rest', b).value) || 90; ex.note = $('#e-note', b).value.trim(); touch(c); closeSheet(); render(); break; }
+    case 'templates': openTemplates(id); break;
+    case 'addfood': openFoodPicker(id); break;
+    case 'fooddb': openFoodDB(); break;
+    case 'savefood': { const c = getClient(id), g = num($('#fd-g').value); if (!g) { toast('حدد الكمية'); break; } c.log.push({ id: uid('l'), date: today(), i: +el.dataset.fi, g }); touch(c); closeSheet(); render(); toast('تمت الإضافة'); break; }
+    case 'delfood': { const c = getClient(id); c.log = c.log.filter(l => l.id !== el.dataset.li); touch(c); render(); break; }
+    case 'addnote': openNote(id); break;
+    case 'savenote': { const c = getClient(id), t = $('#n-text').value.trim(); if (t) { c.notes.push({ id: uid('n'), date: today(), text: t }); touch(c); } closeSheet(); render(); break; }
+    case 'clientlink': openClientLink(id); break;
+    case 'copyclientlink': { const c = getClient(id); copyText(appURL() + '#/c=' + b64enc(clientPayload(c))); toast('تم نسخ الرابط'); break; }
+    case 'waclientlink': { const c = getClient(id); const link = appURL() + '#/c=' + b64enc(clientPayload(c)); window.open(waLink(c.phone, `أهلاً ${c.name} 💪\nده رابط برنامجك التدريبي وخطتك:\n${link}`), '_blank'); break; }
+    case 'previewclient': { const c = getClient(id); location.hash = '/c=' + b64enc(clientPayload(c)); break; }
+    case 'summary': openSummary(id); break;
+    case 'copysummary': copyText(weeklySummary(getClient(id))); toast('تم النسخ'); break;
+    case 'wasummary': { const c = getClient(id); window.open(waLink(c.phone, weeklySummary(c)), '_blank'); break; }
+    case 'waclient': { const c = getClient(id); window.open(waLink(c.phone, `أهلاً ${c.name} 👋`), '_blank'); break; }
+    case 'pasteclient': openPasteClient(id); break;
+    case 'savepaste': { const c = getClient(id), t = $('#pc-text').value.trim(); if (t) { c.chat.push({ id: uid('m'), date: today(), from: 'client', text: t }); touch(c); } closeSheet(); render(); break; }
+    case 'usetpl': { const c = getClient(id); const box = $('#chatbox'); if (box) box.value = TEMPLATES[i]; break; }
+    case 'savelocal': { const c = getClient(id), box = $('#chatbox'), t = (box.value || '').trim(); if (!t) { toast('اكتب رسالة'); break; } c.chat.push({ id: uid('m'), date: today(), from: 'coach', text: t }); touch(c); render(); toast('اتحفظت'); break; }
+    case 'sendchat': { const c = getClient(id), box = $('#chatbox'), t = (box.value || '').trim(); if (!t) { toast('اكتب رسالة'); break; } c.chat.push({ id: uid('m'), date: today(), from: 'coach', text: t }); touch(c); render(); window.open(waLink(c.phone, t), '_blank'); break; }
+    case 'theme': db.coach.theme = el.dataset.t; save(); applyTheme(); render(); break;
+    case 'export': doExport(); break;
+    case 'import': $('#filein').click(); break;
+    case 'demo': loadDemo(); break;
+    case 'wipe': if (confirm('هيتم مسح كل العملاء والبيانات نهائيًا. متأكد؟')) { db = blank(); localStorage.removeItem(KEY); save(); render(); toast('تم المسح'); } break;
+    case 'closesheet': closeSheet(); break;
+    case 'cmday': state.dayIdx = i; renderClientMode($('#app').dataset.cm); break;
+    case 'cmtoggle': cmToggle(j); break;
+    case 'cmsendwork': cmSend(cmWorkText()); break;
+    case 'cmsendcheck': cmSend(cmCheckText()); break;
+  }
+});
+document.addEventListener('input', e => {
+  const el = e.target;
+  if (el.dataset.input === 'q') { state.q = el.value; const pos = el.selectionStart; render(); const n = $('[data-input=q]'); if (n) { n.focus(); n.setSelectionRange(pos, pos); } }
+  if (el.dataset.input === 'coachname') { db.coach.name = el.value; save(); }
+  if (el.dataset.input === 'coachphone') { db.coach.phone = el.value.trim(); save(); }
+});
+document.addEventListener('change', e => {
+  if (e.target.id === 'filein' && e.target.files[0]) doImport(e.target.files[0]);
+});
+
+/* ============ INIT ============ */
+function init() {
+  load(); applyTheme();
+  const qp = new URLSearchParams(location.search);
+  if (qp.get('demo') === '1' && !db.clients.length) loadDemo();
+  if (!db.clients.length && !localStorage.getItem(KEY)) { /* first run */ }
+  if (location.hash.startsWith('#/c=')) { renderClientMode(location.hash.slice(4)); return; }
+  render(); window.__bootOK = true;
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { if (db.coach.theme === 'auto') { applyTheme(); render(); } });
+}
+window.addEventListener('hashchange', () => {
+  if (location.hash.startsWith('#/c=')) { renderClientMode(location.hash.slice(4)); return; }
+  render();
+});
+init();
+
+</script>
+</body>
+</html>
